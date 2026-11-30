@@ -1011,3 +1011,145 @@ html:has(.v-ledger) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ── Ink layer: draw on the page (LedgerInk.tsx) ──
+   A viewport-sized canvas over everything. It ignores the pointer until
+   the toolbox is opened, so links and text selection keep working.
+   multiply blends ink and highlighter into the paper like real ink. */
+.v-ledger .lg-ink-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 55;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.v-ledger .lg-ink-canvas.is-drawing {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair; /* fallback; LedgerInk sets a tool-shaped cursor inline */
+}
+
+.v-ledger .lg-ink-tools {
+  position: fixed;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: var(--ed-bg);
+  border: 1px solid var(--lg-rule-strong);
+  border-radius: 3px;
+  box-shadow: 2px 3px 0 rgba(26, 43, 76, 0.12);
+}
+.v-ledger .lg-ink-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--lg-ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.v-ledger .lg-ink-btn:hover:not(:disabled) {
+  background: var(--lg-paper-deep);
+}
+.v-ledger .lg-ink-btn[aria-pressed="true"] {
+  color: var(--lg-red);
+  background: var(--lg-paper-deep);
+  border-color: var(--lg-rule-strong);
+}
+.v-ledger .lg-ink-toggle[aria-pressed="true"] {
+  color: var(--lg-ink);
+  border-color: transparent;
+}
+.v-ledger .lg-ink-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.v-ledger .lg-ink-swatches {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0 2px;
+}
+.v-ledger .lg-ink-swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid var(--ed-bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--lg-rule-strong);
+  cursor: pointer;
+}
+.v-ledger .lg-ink-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--lg-ink);
+}
+.v-ledger .lg-ink-stampwrap {
+  position: relative;
+}
+.v-ledger .lg-ink-flyout {
+  position: absolute;
+  left: calc(100% + 11px);
+  top: -6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  background: var(--ed-bg);
+  border: 1px solid var(--lg-rule-strong);
+  border-radius: 3px;
+  box-shadow: 2px 3px 0 rgba(26, 43, 76, 0.12);
+}
+.v-ledger .lg-ink-stampopt {
+  padding: 5px 10px;
+  font-family: var(--lg-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-align: left;
+  white-space: nowrap;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.v-ledger .lg-ink-stampopt:hover {
+  background: var(--lg-paper-deep);
+}
+.v-ledger .lg-ink-stampopt[aria-pressed="true"] {
+  border-color: currentColor;
+  border-style: double;
+  border-width: 3px;
+  padding: 3.5px 8.5px;
+}
+.v-ledger .lg-ink-sep {
+  width: 22px;
+  height: 0;
+  margin: 3px 0;
+  border-top: 1px solid var(--lg-rule-strong);
+}
+
+@media (max-width: 640px) {
+  .v-ledger .lg-ink-tools {
+    left: 6px;
+  }
+  .v-ledger .lg-ink-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media print {
+  .v-ledger .lg-ink-tools {
+    display: none;
+  }
+}

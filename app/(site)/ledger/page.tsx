@@ -5,6 +5,7 @@ import { EditionSwitcher } from "@/components/site/EditionSwitcher";
 import { InboxNote } from "@/components/site/InboxNote";
 import { EDUCATION, EXPERIENCE, PRINCIPLES, PROFILE, SERVICES, WORK } from "@/lib/content";
 import { getAllPostsMeta } from "@/lib/posts";
+import { LedgerInk } from "./LedgerInk";
 import "./ledger.css";
 
 const mono = IBM_Plex_Mono({
@@ -407,6 +408,7 @@ export default function LedgerPage() {
         </footer>
       </div>
 
+      <LedgerInk />
       <EditionSwitcher current="ledger" />
     </div>
   );
