@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { NAME_RE, cleanName, rateLimited } from "@/lib/leaderboard";
+import { NAME_RE, cleanName, cleanRows, rateLimited } from "@/lib/leaderboard";
 import { sql } from "@/lib/db";
 
 // Tempo Dash high scores. Needs the tempo_scores table from schema.sql.
@@ -18,12 +18,12 @@ type Row = {
 };
 
 async function top() {
-  return (await sql`
+  return cleanRows((await sql`
     SELECT id, name, score, distance, passengers, created_at
     FROM tempo_scores
     ORDER BY score DESC, created_at ASC
     LIMIT ${TOP_N}
-  `) as Row[];
+  `) as Row[]);
 }
 
 export async function GET() {

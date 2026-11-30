@@ -3,13 +3,21 @@
 // 3–12 char name field (e.g. "randhir" should not match "randi").
 // Edit freely; the matcher rebuilds on next deploy.
 
-// Roman-Nepali roots. The English transformer pipeline (leet, skip
-// non-alphabetic, collapse duplicates, lowercase) is applied to these
-// at match time, so "r4ndi", "r.a.n.d.i", "RANDII" all hit "randi".
+// Roman-Nepali roots. The English transformer pipeline (leet, collapse
+// duplicates, lowercase) is applied to the input at match time, and
+// isProfane() re-checks with separators stripped, so "r4ndi",
+// "r.a.n.d.i", "RANDII" all hit "randi".
+// NOTE: duplicate letters in the *input* are collapsed (aa→a, tt→t;
+// only b/e/o/l/s/g keep two), so a root like "kutta" can never match —
+// write roots with single letters.
 export const ROMAN_NEPALI_ROOTS: string[] = [
   "randi",
   "randee",
   "muji",
+  "mugi",
+  "geda",
+  "lund",
+  "lauda",
   "mujee",
   "chikne",
   "chikney",
@@ -17,6 +25,7 @@ export const ROMAN_NEPALI_ROOTS: string[] = [
   "chikera",
   "puti",
   "putti",
+  "poti",
   "lado",
   "laado",
   "lawda",
@@ -38,8 +47,34 @@ export const ROMAN_NEPALI_ROOTS: string[] = [
   "kanjar",
   "kameena",
   "kamina",
-  "saala",
-  "saale",
+  "machikne",
+  "machikney",
+  "jatho",
+  "jhatha",
+  "jhant",
+  "jhaant",
+  "jhatu",
+  "jhaatu",
+  "loda",
+  "lavda",
+  "lodu",
+  "bhadwa",
+  "bhadwe",
+  "bhaduwa",
+  "chinal",
+  "chhinal",
+  "bhosda",
+  "bhosdi",
+  "bhosri",
+  "chodu",
+  "randwa",
+  "hijada",
+  "hijda",
+  "besya",
+  "beshya",
+  "veshya",
+  "sungur",
+  "kutiya",
 ];
 
 // Short Roman acronyms commonly used as slurs. Kept separate because
@@ -52,6 +87,12 @@ export const ROMAN_NEPALI_ACRONYMS: string[] = [
   "bcmc",
   "bsdk",
   "mkc",
+  "bkl",
+  "bkc",
+  "mcb",
+  "tmkc",
+  "tmkb",
+  "bhosdk",
 ];
 
 // Devanagari roots. Matched literally as substrings — the script has
@@ -64,7 +105,14 @@ export const DEVANAGARI_ROOTS: string[] = [
   "चिक्ने",
   "चिकेको",
   "पुती",
+  "पुति",
+  "पोती",
+  "पोति",
   "लाडो",
+  "लाँडो",
+  "लाड़ो",
+  "लाड़ो",
+  "लँडो",
   "भालु",
   "गाण्डु",
   "चुतिया",
@@ -76,4 +124,24 @@ export const DEVANAGARI_ROOTS: string[] = [
   "कमीना",
   "साला",
   "वेश्या",
+  "बेश्या",
+  "रन्डी",
+  "मुजि",
+  "मचिक्ने",
+  "गेडा",
+  "झाँट",
+  "झाटु",
+  "भडुवा",
+  "भड्वा",
+  "लौडा",
+  "लन्ड",
+  "लण्ड",
+  "मादर्चोद",
+  "भेन्चोद",
+  "भोस्डी",
+  "छिनाल",
+  "हिजडा",
+  "सुँगुर",
+  "कुत्ता",
+  "कुतिया",
 ];

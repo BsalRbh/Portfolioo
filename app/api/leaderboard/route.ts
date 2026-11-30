@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { NAME_RE, cleanName, rateLimited } from "@/lib/leaderboard";
+import { NAME_RE, cleanName, cleanRows, rateLimited } from "@/lib/leaderboard";
 import { sql } from "@/lib/db";
 
 export const runtime = "edge";
@@ -22,7 +22,7 @@ export async function GET() {
     ORDER BY score DESC, created_at ASC
     LIMIT ${TOP_N}
   `) as Row[];
-  return NextResponse.json({ entries: rows, limit: TOP_N });
+  return NextResponse.json({ entries: cleanRows(rows), limit: TOP_N });
 }
 
 export async function POST(req: Request) {
@@ -71,5 +71,5 @@ export async function POST(req: Request) {
     LIMIT ${TOP_N}
   `) as Row[];
 
-  return NextResponse.json({ entry: inserted[0], entries: top, limit: TOP_N });
+  return NextResponse.json({ entry: inserted[0], entries: cleanRows(top), limit: TOP_N });
 }

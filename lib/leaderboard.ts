@@ -31,11 +31,28 @@ const ACRONYM_RE = new RegExp(
   "i",
 );
 
-export function isProfane(input: string): boolean {
-  if (profanity.hasMatch(input)) return true;
-  if (ACRONYM_RE.test(input.toLowerCase())) return true;
+// obscenity's skipNonAlphabetic transformer is disabled upstream, so
+// "r.a.n.d.i" / "m u j i" / "l_o_d_a" slip through. Re-check with the
+// allowed separators stripped; acronyms then must equal the whole name
+// ("m.c" → "mc") so joined words like "Mac Bcube" don't trip them.
+const SEPARATORS_RE = /[\s._\-]+/g;
+const ACRONYM_SET = new Set(ROMAN_NEPALI_ACRONYMS.map((a) => a.toLowerCase()));
+
+function matches(text: string): boolean {
+  if (profanity.hasMatch(text)) return true;
   for (const root of DEVANAGARI_ROOTS) {
-    if (input.includes(root)) return true;
+    if (text.includes(root)) return true;
+  }
+  return false;
+}
+
+export function isProfane(input: string): boolean {
+  if (matches(input)) return true;
+  if (ACRONYM_RE.test(input.toLowerCase())) return true;
+  const joined = input.replace(SEPARATORS_RE, "");
+  if (joined !== input) {
+    if (matches(joined)) return true;
+    if (ACRONYM_SET.has(joined.toLowerCase())) return true;
   }
   return false;
 }
@@ -44,6 +61,14 @@ export function isProfane(input: string): boolean {
 export function cleanName(name: string): string {
   const trimmed = name.trim();
   return isProfane(trimmed) ? "Anonymous" : trimmed;
+}
+
+/**
+ * Re-filter names on read so rows saved before a wordlist update are
+ * masked too — the DB keeps the original, the API never returns it.
+ */
+export function cleanRows<T extends { name: string }>(rows: T[]): T[] {
+  return rows.map((r) => ({ ...r, name: cleanName(r.name) }));
 }
 
 // Tiny per-instance rate limiter. Edge instances are ephemeral, so this only
