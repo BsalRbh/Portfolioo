@@ -26,6 +26,7 @@
   --ed-radius: 3px;
 
   min-height: 100vh;
+  overflow-x: clip; /* the flyby pigeon ends past the right edge */
   background: var(--brick);
   color: var(--plaster-ink);
   font-family: var(--k-body), system-ui, sans-serif;

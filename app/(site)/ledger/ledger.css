@@ -21,6 +21,11 @@
   --ed-radius: 2px;
 
   min-height: 100vh;
+  /* Keep decorative overflow (the rotated stamp and its scale-in animation)
+     from widening the page. On phones a wider page also stretches the layout
+     viewport, which pushes fixed UI like the edition switcher off-screen.
+     clip, not hidden: no scroll container, so position: sticky still works. */
+  overflow-x: clip;
   color: var(--lg-ink);
   background-color: var(--lg-paper);
   background-image:
@@ -843,6 +848,13 @@ html:has(.v-ledger) {
   }
   .v-ledger .lg-statement-card {
     padding: 16px 16px 72px;
+  }
+  .v-ledger .lg-stamp {
+    right: 10px;
+    padding: 6px 12px 8px;
+  }
+  .v-ledger .lg-stamp__big {
+    font-size: 32px;
   }
   .v-ledger .lg-statement th,
   .v-ledger .lg-statement td {

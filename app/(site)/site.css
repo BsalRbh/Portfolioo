@@ -8,6 +8,17 @@
 html {
   scroll-behavior: smooth;
 }
+/* No edition may scroll sideways. Decorative motion (a pigeon flying off
+   the right edge, a stamp scaling in) would otherwise widen the page, and on
+   phones that stretches the layout viewport and drags fixed UI with it.
+   clip, not hidden: it creates no scroll container, so sticky keeps working.
+   Each edition wrapper also clips, since mobile Chrome doesn't always respect
+   it on the root alone. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

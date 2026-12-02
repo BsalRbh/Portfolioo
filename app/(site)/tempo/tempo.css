@@ -22,6 +22,7 @@
   --ed-radius: 999px;
 
   min-height: 100vh;
+  overflow-x: clip;
   background:
     radial-gradient(ellipse 70% 40% at 50% 0%, rgba(232, 185, 49, 0.08), transparent 70%),
     var(--asphalt);
