@@ -9,13 +9,13 @@ Your user is logged in. The browser has the session cookie. Your Next.js Server 
 
 Nothing is broken. A fetch from a Server Component is a brand new HTTP request made by your Next.js server, and the browser's cookies are not part of it. Next.js does not forward them for you. You have to read the cookie from the incoming request and attach it to the outgoing one yourself.
 
-My stack is Next.js on the front and Go behind it, so this is a setup I care about. Most guides on this topic cover the Next.js half and stop. This one covers the whole path: forwarding the cookie, the Go middleware that reads it, logging in through a Server Action, and calling the Go API straight from the browser. The examples use the Next.js 15 App Router and Go's standard `net/http` package.
+My stack is Next.js on the front and Go behind it, so this is a setup I care about. Most guides on this topic cover the Next.js half and stop. This one covers the whole path: forwarding the cookie, the Go middleware that reads it, logging in through a Server Action, and calling the Go API straight from the browser. The examples use the Next.js 15 App Router and Go's standard [`net/http`](https://pkg.go.dev/net/http) package.
 
 ## Why the cookie goes missing
 
 There are two different kinds of requests in an App Router app, and cookies behave differently in each.
 
-**From the browser** (a Client Component calling `fetch`): the browser attaches cookies automatically, as long as the cookie's domain, path and `SameSite` rules allow it, and the request uses `credentials: "include"` when it goes to another origin.
+**From the browser** (a Client Component calling `fetch`): the browser attaches cookies automatically, as long as the cookie's domain, path and [`SameSite`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) rules allow it, and the request uses `credentials: "include"` when it goes to another origin.
 
 **From the server** (a Server Component, Server Action or Route Handler calling `fetch`): the request starts on your Next.js server. It is effectively a back-end service talking to another back-end service. There is no browser involved, so there are no cookies unless you add them.
 
@@ -23,7 +23,7 @@ Once you see it that way, the fix is clear: in server code, copy the session fro
 
 ## Step 1: forward the session cookie from a Server Component
 
-In Next.js 15, `cookies()` from `next/headers` returns a promise, so await it:
+In Next.js 15, [`cookies()`](https://nextjs.org/docs/app/api-reference/functions/cookies) from `next/headers` returns a promise, so await it:
 
 ```tsx
 // app/dashboard/page.tsx
@@ -232,6 +232,23 @@ export const config = { matcher: ["/dashboard/:path*"] };
 ```
 
 This only checks that a cookie exists. It is a fast first gate for a better experience, and it does not replace validation: anyone can create a cookie called `session`. The Go middleware from Step 2 is what actually decides whether a request is allowed.
+
+## Cookies or bearer tokens?
+
+Both work with a Go API. This is how they compare for a Next.js site:
+
+<div className="post-table">
+<table>
+<thead><tr><th></th><th>httpOnly session cookie</th><th>Bearer token</th></tr></thead>
+<tbody>
+<tr><td>Sent by</td><td>The browser, automatically</td><td>Your code, in the <code>Authorization</code> header</td></tr>
+<tr><td>Readable by page scripts</td><td>No</td><td>Yes, wherever you store it</td></tr>
+<tr><td>Server Components</td><td>Forward it with <code>cookies()</code></td><td>Read it from wherever you stored it, then attach it</td></tr>
+<tr><td>Cross-site request risk</td><td>Needs <code>SameSite</code> or CSRF protection</td><td>Not sent automatically, so lower</td></tr>
+<tr><td>Best for</td><td>Websites</td><td>Mobile apps and service-to-service calls</td></tr>
+</tbody>
+</table>
+</div>
 
 ## Troubleshooting checklist
 

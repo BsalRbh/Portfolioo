@@ -9,7 +9,7 @@ Getting an MDX file to render in Next.js takes about ten minutes. Turning it int
 
 This is the setup behind the blog you are reading. Posts are plain `.mdx` files in a `content/posts` folder. A small loader reads them at build time, and every page is static. Around that sit the pieces most tutorials stop short of: reading time, an RSS feed, a sitemap, canonical URLs, structured data and a social image for every post.
 
-Most guides for this keyword end once the first post renders. The official Next.js guide uses `@next/mdx` and keeps posts inside the `app` folder; community guides add `next-mdx-remote` and gray-matter. I'll cover the same core briefly, then spend most of the article on the production parts, with the code exactly as it runs on this site (Next.js 15, React 19).
+Most guides for this keyword end once the first post renders. The [official Next.js guide](https://nextjs.org/docs/app/guides/mdx) uses `@next/mdx` and keeps posts inside the `app` folder; community guides add `next-mdx-remote` and gray-matter. I'll cover the same core briefly, then spend most of the article on the production parts, with the code exactly as it runs on this site (Next.js 15, React 19).
 
 ## Why content lives outside the app folder
 
@@ -19,7 +19,21 @@ Most guides for this keyword end once the first post renders. The official Next.
 - Frontmatter for title, date, excerpt and tags, read once and typed.
 - One dynamic route, `/blogs/[slug]`, instead of a file per post in `app`.
 
-So the posts live in `content/posts/*.mdx`, and rendering uses `next-mdx-remote-client`. It is a maintained fork of `next-mdx-remote` with support for the App Router and React 19; version 2 of the package is the React 19 line, so check which major matches your React version before installing.
+In short:
+
+<div className="post-table">
+<table>
+<thead><tr><th></th><th><code>@next/mdx</code></th><th><code>next-mdx-remote-client</code></th></tr></thead>
+<tbody>
+<tr><td>Where posts live</td><td>In the <code>app</code> folder, one file per route</td><td>Anywhere: a content folder, a CMS, a database</td></tr>
+<tr><td>Routing</td><td>Each <code>.mdx</code> file is a page</td><td>One dynamic route renders every post</td></tr>
+<tr><td>Posts as data</td><td>Harder: each file is a module</td><td>Easy: one loader feeds pages, index, RSS and sitemap</td></tr>
+<tr><td>Good fit</td><td>Documentation sites</td><td>Blogs</td></tr>
+</tbody>
+</table>
+</div>
+
+So the posts live in `content/posts/*.mdx`, and rendering uses [`next-mdx-remote-client`](https://github.com/ipikuka/next-mdx-remote-client). It is a maintained fork of `next-mdx-remote` with support for the App Router and React 19; version 2 of the package is the React 19 line, so check which major matches your React version before installing.
 
 ## Step 1: write posts with frontmatter
 
@@ -137,7 +151,7 @@ Two hundred words per minute is a common rule of thumb, and it is conservative f
 
 ## SEO metadata for each post
 
-Every post exports `generateMetadata`. The parts that matter most:
+Every post exports [`generateMetadata`](https://nextjs.org/docs/app/api-reference/functions/generate-metadata). The parts that matter most:
 
 ```ts
 export async function generateMetadata({ params }) {

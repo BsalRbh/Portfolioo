@@ -62,8 +62,14 @@ export function blogIndexMetadata(): Metadata {
       title: `${BLOG_TITLE} — ${AUTHOR}`,
       description: BLOG_DESCRIPTION,
       siteName: AUTHOR,
+      images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", title: `${BLOG_TITLE} — ${AUTHOR}`, description: BLOG_DESCRIPTION },
+    twitter: {
+      card: "summary_large_image",
+      title: `${BLOG_TITLE} — ${AUTHOR}`,
+      description: BLOG_DESCRIPTION,
+      images: [`${SITE_URL}/opengraph-image`],
+    },
   };
 }
 
