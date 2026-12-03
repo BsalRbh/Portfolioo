@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_STYLE, STYLE_COOKIE, STYLE_COOKIE_MAX_AGE, isStyle } from "@/lib/styles";
 
-// "/?style=<edition>" → remember that edition in a cookie, redirect to "/".
+// "/?style=<edition>" → remember that edition in a cookie, redirect to
+//                       "/?edition=<edition>" so the address bar can be shared.
 // "/?style=terminal"  → go to /terminal. It is NOT remembered for "/", so
 //                       "/" (and the browser's Back button) always returns
 //                       to the visitor's last normal edition.
@@ -12,8 +13,9 @@ import { DEFAULT_STYLE, STYLE_COOKIE, STYLE_COOKIE_MAX_AGE, isStyle } from "@/li
 // "/" without cookie   → the default edition (also what search engines see).
 //
 // The blog ("/blogs", "/blogs/<slug>") follows the same preference:
-// "/blogs/x?style=<edition>" → remember it, redirect back to "/blogs/x"
+// "/blogs/x?style=<edition>" → remember it, redirect to "/blogs/x?edition=<edition>"
 //                       ("terminal" → "/terminal/blogs/x", not remembered).
+// "/blogs/x?edition=<edition>" → share link, as for "/".
 // "/blogs/x" with cookie → that edition's copy (rewrite, URL stays canonical).
 // "/blogs/x" without    → the default edition, which lives at "/blogs/x".
 const COOKIE_OPTS = { path: "/", maxAge: STYLE_COOKIE_MAX_AGE, sameSite: "lax" } as const;
@@ -31,9 +33,24 @@ function blogMiddleware(req: NextRequest) {
       url.pathname = `/terminal${pathname}`;
       return NextResponse.redirect(url);
     }
+    url.searchParams.set("edition", requested);
     const res = NextResponse.redirect(url);
     res.cookies.set(STYLE_COOKIE, requested, COOKIE_OPTS);
     return res;
+  }
+
+  const shared = req.nextUrl.searchParams.get("edition");
+  if (shared !== null) {
+    const url = req.nextUrl.clone();
+    url.searchParams.delete("edition");
+    if (!isStyle(shared)) return NextResponse.redirect(url);
+    if (shared === "terminal") {
+      url.pathname = `/terminal${pathname}`;
+      return NextResponse.redirect(url);
+    }
+    if (shared === DEFAULT_STYLE) return NextResponse.next();
+    url.pathname = `/${shared}${pathname}`;
+    return NextResponse.rewrite(url);
   }
 
   if (isStyle(pref) && pref !== DEFAULT_STYLE && pref !== "terminal") {
@@ -83,6 +100,7 @@ export function middleware(req: NextRequest) {
     }
 
     url.pathname = "/";
+    url.searchParams.set("edition", requested);
     const res = NextResponse.redirect(url);
     res.cookies.set(STYLE_COOKIE, requested, COOKIE_OPTS);
     return res;

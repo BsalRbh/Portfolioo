@@ -20,17 +20,35 @@ export const MODES: Mode[] = [
 ];
 
 const STORAGE_KEY = "visual-mode";
+// "?theme=<id>" in the URL picks the mode, so a link carries its look.
+const URL_PARAM = "theme";
 
-function applyMode(mode: Mode) {
+function urlMode(): Mode | undefined {
+  const id = new URLSearchParams(location.search).get(URL_PARAM);
+  return MODES.find((m) => m.id === id);
+}
+
+// Keep "?theme=" in the address bar in step with the mode, so copying the
+// URL shares it. The default (dark) leaves the URL clean.
+function writeUrlMode(mode: Mode) {
+  const url = new URL(location.href);
+  if (mode === MODES[0]) url.searchParams.delete(URL_PARAM);
+  else url.searchParams.set(URL_PARAM, mode.id);
+  history.replaceState(history.state, "", url);
+}
+
+function applyMode(mode: Mode, save = true) {
   const html = document.documentElement;
   // clear any existing mode classes
   MODES.forEach((m) => m.className && html.classList.remove(m.className));
   if (mode.light) html.setAttribute("data-theme", "light");
   else html.removeAttribute("data-theme");
   if (mode.className) html.classList.add(mode.className);
-  try {
-    localStorage.setItem(STORAGE_KEY, mode.id);
-  } catch {}
+  if (save) {
+    try {
+      localStorage.setItem(STORAGE_KEY, mode.id);
+    } catch {}
+  }
   window.dispatchEvent(
     new CustomEvent("portfolio-syscall", { detail: `$ theme --set ${mode.label}` })
   );
@@ -38,6 +56,8 @@ function applyMode(mode: Mode) {
 
 export function currentMode(): Mode {
   if (typeof document === "undefined") return MODES[0];
+  const fromUrl = urlMode();
+  if (fromUrl) return fromUrl;
   try {
     const id = localStorage.getItem(STORAGE_KEY);
     const found = MODES.find((m) => m.id === id);
@@ -57,9 +77,12 @@ export function cycleMode() {
   const i = MODES.indexOf(cur);
   const next = MODES[(i + 1) % MODES.length];
   applyMode(next);
+  writeUrlMode(next);
   return next;
 }
 
 export function restoreMode() {
-  applyMode(currentMode());
+  // A shared "?theme=" link shows that look without overwriting the
+  // visitor's own saved choice.
+  applyMode(currentMode(), !urlMode());
 }
