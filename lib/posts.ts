@@ -23,6 +23,15 @@ function formatDisplay(iso: string): string {
   return `${MONTHS_SHORT[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
+const WORDS_PER_MINUTE = 200;
+
+/** "07 MIN": rounded-up minutes at 200 wpm, never less than one. */
+function readingTime(content: string): string {
+  const words = content.split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+  return `${String(minutes).padStart(2, "0")} MIN`;
+}
+
 function readAll(): Post[] {
   const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith(".mdx"));
   const posts = files.map((file) => {
@@ -35,8 +44,10 @@ function readAll(): Post[] {
       title: String(data.title ?? slug),
       date,
       dateDisplay: formatDisplay(date),
-      reading: String(data.reading ?? ""),
+      reading: readingTime(content),
       excerpt: String(data.excerpt ?? ""),
+      tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+      updated: String(data.updated ?? date),
       content,
     };
   });

@@ -15,7 +15,7 @@ export function BlogBack() {
       if (e.key === "Escape") {
         e.preventDefault();
         skipBoot();
-        router.push("/#writing");
+        router.push("/terminal#writing");
       }
     };
     window.addEventListener("keydown", onKey);
@@ -24,7 +24,7 @@ export function BlogBack() {
 
   return (
     <Link
-      href="/#writing"
+      href="/terminal#writing"
       onClick={skipBoot}
       className="post-close blog-back"
       aria-label="Close"

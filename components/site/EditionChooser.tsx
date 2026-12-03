@@ -59,7 +59,7 @@ export function EditionChooser() {
       <div className="chooser__panel">
         <p className="chooser__kicker">Bishal Rajbahak · portfolio</p>
         <h2 id="chooser-title" className="chooser__title">
-          Same story, four ways to read it.
+          Same story, five ways to read it.
         </h2>
         <p className="chooser__lede">
           I&apos;ve been a teacher, an accountant and a developer — so this site comes in editions. Pick one;

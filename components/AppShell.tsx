@@ -22,8 +22,7 @@ import { Writing } from "./sections/Writing";
 import { Tools } from "./sections/Tools";
 import { Resume } from "./sections/Resume";
 import { Now } from "./sections/Now";
-import { Contact } from "./sections/Contact";
-import { Footer } from "./sections/Footer";
+import { ContactFooter } from "./sections/ContactFooter";
 import type { PostMeta } from "@/lib/posts.types";
 
 function syscall(line: string) {
@@ -319,8 +318,7 @@ export function AppShell({ posts }: { posts: PostMeta[] }) {
       <Tools />
       <Resume />
       <Now />
-      <Contact />
-      <Footer />
+      <ContactFooter />
 
       <KeysFooter />
       <MobileFab

@@ -1,0 +1,276 @@
+/* Kathmandu edition — blog pages (index + post). Builds on kathmandu.css. */
+
+/* "All writing" link under the home page's Writing floor and the post nav */
+.k-posts__all {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--sign);
+}
+
+/* ── Page header in the sky ── */
+.k-sky--page {
+  padding-bottom: 120px;
+}
+.k-pagehead {
+  position: relative;
+  z-index: 1;
+  padding-top: 32px;
+}
+.k-pagehead__title {
+  margin-top: 26px;
+  max-width: 18em;
+  font-family: var(--k-sign), serif;
+  font-weight: 400;
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: 0.95;
+  color: var(--sal);
+  text-wrap: balance;
+}
+.k-pagehead__title--post {
+  font-size: clamp(36px, 5.2vw, 64px);
+  line-height: 1.05;
+}
+.k-pagehead__lede {
+  margin-top: 18px;
+  max-width: 38em;
+  font-size: 19px;
+  color: #3d2a1f;
+}
+
+/* ── All posts: the home page cards, in as many rows as needed ── */
+.k-posts--all {
+  margin-top: 56px;
+  row-gap: 40px;
+}
+.k-posts--all li:nth-child(3n + 1) {
+  --rot: -1.2deg;
+}
+.k-posts--all li:nth-child(3n + 2) {
+  --rot: 0.8deg;
+  --ty: 10px;
+}
+.k-posts--all li:nth-child(3n) {
+  --rot: -0.4deg;
+}
+
+/* ── The post: a sheet of lokta paper pinned to the wall ── */
+.k-paper {
+  position: relative;
+  max-width: 780px;
+  margin: 56px auto 0;
+  padding: 56px 64px 48px;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
+    #f6f0e2;
+  box-shadow: 0 24px 40px -22px rgba(0, 0, 0, 0.75);
+}
+/* two strips of tape */
+.k-paper::before,
+.k-paper::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 92px;
+  height: 24px;
+  background: rgba(243, 236, 218, 0.78);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.k-paper::before {
+  left: 48px;
+  transform: rotate(-4deg);
+}
+.k-paper::after {
+  right: 48px;
+  transform: rotate(3deg);
+}
+
+.k-prose {
+  font-size: 19px;
+  line-height: 1.75;
+  color: #2f2118;
+}
+.k-prose > * + * {
+  margin-top: 1.1em;
+}
+.k-prose > p:first-child::first-letter {
+  float: left;
+  margin: 8px 10px 0 0;
+  font-family: var(--k-sign), serif;
+  font-size: 3.4em;
+  line-height: 0.8;
+  color: var(--sign-red);
+}
+.k-prose h2,
+.k-prose h3,
+.k-prose h4 {
+  font-family: var(--k-sign), serif;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--sal);
+  text-wrap: balance;
+}
+.k-prose h2 {
+  margin-top: 1.9em;
+  font-size: 30px;
+}
+.k-prose h3 {
+  margin-top: 1.6em;
+  font-size: 24px;
+}
+.k-prose h4 {
+  margin-top: 1.4em;
+  font-size: 20px;
+}
+.k-prose h2 + *,
+.k-prose h3 + *,
+.k-prose h4 + * {
+  margin-top: 0.5em;
+}
+.k-prose a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--sign-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.k-prose a:hover {
+  color: var(--sign-red);
+}
+.k-prose strong {
+  font-weight: 700;
+  color: var(--sal);
+}
+.k-prose ul,
+.k-prose ol {
+  padding-left: 1.3em;
+}
+.k-prose ul {
+  list-style: disc;
+}
+.k-prose ol {
+  list-style: decimal;
+}
+.k-prose li + li {
+  margin-top: 0.35em;
+}
+.k-prose li::marker {
+  color: var(--sign-red);
+}
+.k-prose blockquote {
+  padding: 4px 0 4px 20px;
+  border-left: 4px solid var(--gilt);
+  font-style: italic;
+  color: #4a3a2e;
+}
+.k-prose code {
+  padding: 1px 6px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.84em;
+  background: #ebe1cc;
+  border-radius: 3px;
+}
+.k-prose pre {
+  overflow-x: auto;
+  padding: 18px 20px;
+  background: var(--sal);
+  color: #f1e8d8;
+  font-size: 15px;
+  line-height: 1.6;
+  border-radius: 3px;
+  border-bottom: 4px solid var(--gilt);
+}
+.k-prose pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+.k-prose hr {
+  height: 0;
+  margin: 2.2em auto;
+  width: 40%;
+  border: 0;
+  border-top: 3px double rgba(35, 21, 15, 0.25);
+}
+.k-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+.k-prose th,
+.k-prose td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(35, 21, 15, 0.2);
+  text-align: left;
+  vertical-align: top;
+}
+.k-prose th {
+  font-weight: 700;
+  color: var(--sal);
+}
+
+.k-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+  padding-top: 22px;
+  list-style: none;
+  border-top: 3px double rgba(35, 21, 15, 0.25);
+}
+.k-tags li {
+  padding: 2px 12px 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sign-blue);
+  background: var(--sign);
+  border: 2px solid var(--sign-blue);
+  border-radius: 3px;
+}
+
+/* ── Older / newer ── */
+.k-postnav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  max-width: 780px;
+  margin: 56px auto 0;
+}
+.k-postnav .k-post {
+  padding: 22px 22px 20px;
+}
+.k-postnav__newer {
+  grid-column: 2;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .k-posts--all li {
+    --rot: 0deg !important;
+    --ty: 0px !important;
+  }
+}
+@media (max-width: 640px) {
+  .k-sky--page {
+    padding-bottom: 80px;
+  }
+  .k-pagehead__lede {
+    font-size: 17px;
+  }
+  .k-paper {
+    margin-top: 40px;
+    padding: 36px 20px 28px;
+  }
+  .k-prose {
+    font-size: 17px;
+  }
+  .k-prose h2 {
+    font-size: 25px;
+  }
+  .k-postnav {
+    grid-template-columns: 1fr;
+  }
+  .k-postnav__newer {
+    grid-column: auto;
+  }
+}

@@ -1726,3 +1726,85 @@ html:has(.v-kathmandu) {
     animation: none;
   }
 }
+
+/* ── Sticky top bar ──────────────────────────────────
+   State comes from components/site/StickyNav.tsx: [data-scrolled] once the
+   page moves, [data-hidden] on phones while scrolling down. The bar is fixed
+   (not sticky) because .k-sky clips its children; the sky is padded down by
+   the bar's measured height (--nav-h) so nothing shifts. */
+.k-sky {
+  padding-top: var(--nav-h, 74px);
+}
+.k-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  transition: transform 0.3s ease;
+}
+/* Scrolled: no bar. The links hang on a small painted street sign, top right;
+   the rest of the header lets clicks through to the page. */
+.k-top[data-scrolled] {
+  pointer-events: none;
+}
+.k-top[data-scrolled] .k-mark {
+  visibility: hidden;
+}
+.k-top[data-scrolled] ul,
+.k-top[data-scrolled] .k-mark {
+  pointer-events: auto;
+  padding: 6px 16px 8px;
+  margin: -9px 0 -11px; /* cancels padding + border: the header keeps its height */
+  background: var(--sign);
+  border: 3px solid var(--sign-red);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 2px var(--sign),
+    0 0 0 4px var(--sal),
+    0 10px 18px rgba(35, 21, 15, 0.3);
+  color: var(--sign-blue);
+  font-family: var(--k-sign), serif;
+  font-weight: 400;
+  gap: 18px;
+  transform: rotate(-1.2deg);
+  animation: k-navsign-hang 0.35s ease-out;
+}
+@keyframes k-navsign-hang {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1.2deg);
+  }
+}
+.k-top[data-hidden] {
+  transform: translateY(calc(-100% - 12px));
+}
+.k-top ul a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--sign-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.k-top[data-scrolled] ul a:hover {
+  color: var(--sign-red);
+}
+/* Phones hide the links, so the sign carries the name instead. */
+@media (max-width: 640px) {
+  .k-top[data-scrolled] .k-mark {
+    visibility: visible;
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-top {
+    transition: none;
+  }
+  .k-top[data-scrolled] ul,
+  .k-top[data-scrolled] .k-mark {
+    animation: none;
+  }
+}

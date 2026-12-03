@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { PostMeta } from "@/lib/posts.types";
+import { blogIndexHref, postHref } from "@/lib/blog";
 import { SectionIdx } from "@/components/chrome/SectionIdx";
 
 export function Writing({ posts: POSTS }: { posts: PostMeta[] }) {
@@ -40,7 +41,7 @@ export function Writing({ posts: POSTS }: { posts: PostMeta[] }) {
                 <h4>{p.title}</h4>
                 <p>{p.excerpt}</p>
                 <Link
-                  href={`/blogs/${p.slug}`}
+                  href={postHref("terminal", p.slug)}
                   className="read"
                   onClick={(e) => e.stopPropagation()}
                   aria-disabled={offset !== 0}
@@ -63,7 +64,7 @@ export function Writing({ posts: POSTS }: { posts: PostMeta[] }) {
                 className="row"
                 key={p.slug}
                 style={{ color: i === top ? "var(--accent)" : undefined, cursor: "none" }}
-                onClick={() => router.push(`/blogs/${p.slug}`)}
+                onClick={() => router.push(postHref("terminal", p.slug))}
               >
                 <span className="k">
                   <time dateTime={p.date}>{p.dateDisplay}</time>
@@ -77,6 +78,9 @@ export function Writing({ posts: POSTS }: { posts: PostMeta[] }) {
           <p style={{ marginTop: 24, fontSize: 12, color: "var(--paper-dim)", lineHeight: 1.6 }}>
             Short essays on building software, learning in public, and the lessons that take longer than they should.
           </p>
+          <Link href={blogIndexHref("terminal")} className="writing-all">
+            → ALL POSTS
+          </Link>
         </div>
       </div>
     </section>

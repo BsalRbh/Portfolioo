@@ -1,8 +1,11 @@
 import { SectionIdx } from "@/components/chrome/SectionIdx";
 
-export function Contact() {
+// Terminal-edition footer: the contact card plus the sign-off. Shown at the
+// bottom of every terminal page (home, writing, tools). id="contact" keeps the
+// "g x" shortcut and the Contact nav item working on the home page.
+export function ContactFooter() {
   return (
-    <section id="contact" className="section contact">
+    <footer id="contact" className="contact-footer">
       <div className="section-label">
         <SectionIdx value="09 / 09" />
         <span>Contact</span>
@@ -51,6 +54,18 @@ export function Contact() {
           </div>
         </div>
       </div>
-    </section>
+      <div className="site-footer">
+        <div>
+          <div>© 2026 bishal rajbahak</div>
+          <div style={{ marginTop: 6, color: "var(--accent)" }}>bsl.rbh@gmail.com</div>
+          <a href="/" style={{ display: "inline-block", marginTop: 6, color: "var(--paper-dim)" }}>
+            ← prefer something simpler? switch to simple view
+          </a>
+        </div>
+        <div className="big">
+          end<span style={{ color: "var(--accent)" }}>.</span>
+        </div>
+      </div>
+    </footer>
   );
 }

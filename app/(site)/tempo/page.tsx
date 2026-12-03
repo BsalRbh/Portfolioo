@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { Mukta, Yatra_One } from "next/font/google";
+import { sign, body } from "./fonts";
 import { EditionSwitcher } from "@/components/site/EditionSwitcher";
+import { FooterContact } from "@/components/site/FooterContact";
 import { InboxNote } from "@/components/site/InboxNote";
 import { getAllPostsMeta } from "@/lib/posts";
+import { blogIndexHref, postHref } from "@/lib/blog";
 import { EDUCATION, EXPERIENCE, PRINCIPLES, PROFILE, SERVICES, SKILLS, WORK } from "@/lib/content";
 import { TempoGame } from "./TempoGame";
 import { TicketBook } from "./TicketBook";
@@ -12,9 +14,6 @@ import "./tempo.css";
 // Tempo Dash — the playable edition. A small driving game across Kathmandu;
 // each bus stop unlocks part of the portfolio. Everything is also readable
 // without playing (route map below, "skip the ride").
-
-const sign = Yatra_One({ subsets: ["latin", "devanagari"], weight: "400", variable: "--td-sign", display: "swap" });
-const body = Mukta({ subsets: ["latin", "devanagari"], weight: ["400", "600", "700"], variable: "--td-body", display: "swap" });
 
 export default function TempoEdition() {
   const posts = getAllPostsMeta().slice(0, 3);
@@ -83,7 +82,7 @@ export default function TempoEdition() {
       <ul className="td-list">
         {posts.map((p) => (
           <li key={p.slug}>
-            <Link href={`/blogs/${p.slug}`} className="td-link">
+            <Link href={postHref("tempo", p.slug)} className="td-link">
               {p.title}
             </Link>{" "}
             <span className="td-muted">
@@ -93,6 +92,11 @@ export default function TempoEdition() {
             {p.excerpt}
           </li>
         ))}
+        <li>
+          <Link href={blogIndexHref("tempo")} className="td-link">
+            All writing →
+          </Link>
+        </li>
       </ul>
     ),
     airport: (
@@ -146,6 +150,7 @@ export default function TempoEdition() {
         <p>
           © {new Date().getFullYear()} Bishal Rajbahak · {PROFILE.location} · <Link href="/tools">Free tools</Link>
         </p>
+        <FooterContact />
       </footer>
 
       <EditionSwitcher current="tempo" />

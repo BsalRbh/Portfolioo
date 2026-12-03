@@ -673,3 +673,38 @@ kbd {
     animation: none;
   }
 }
+
+/* ── Sticky top bar on the writing pages (state from components/site/StickyNav.tsx).
+   The home page's bar stays put: it would sit over the game. ── */
+.td-top[data-sticky-nav] {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  transition: transform 0.3s ease;
+}
+.td-top[data-sticky-nav]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--asphalt);
+  border-bottom: 2px dashed var(--yellow);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.td-top[data-scrolled]::before {
+  opacity: 1;
+}
+.td-top[data-hidden] {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .td-top[data-sticky-nav],
+  .td-top[data-sticky-nav]::before {
+    transition: none;
+  }
+}

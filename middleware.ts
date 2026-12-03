@@ -10,9 +10,43 @@ import { DEFAULT_STYLE, STYLE_COOKIE, STYLE_COOKIE_MAX_AGE, isStyle } from "@/li
 //                       visitor's saved edition untouched.
 // "/" with cookie      → serve that edition (rewrite, so the URL stays "/").
 // "/" without cookie   → the default edition (also what search engines see).
+//
+// The blog ("/blogs", "/blogs/<slug>") follows the same preference:
+// "/blogs/x?style=<edition>" → remember it, redirect back to "/blogs/x"
+//                       ("terminal" → "/terminal/blogs/x", not remembered).
+// "/blogs/x" with cookie → that edition's copy (rewrite, URL stays canonical).
+// "/blogs/x" without    → the default edition, which lives at "/blogs/x".
 const COOKIE_OPTS = { path: "/", maxAge: STYLE_COOKIE_MAX_AGE, sameSite: "lax" } as const;
 
+function blogMiddleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  const requested = req.nextUrl.searchParams.get("style");
+  const pref = req.cookies.get(STYLE_COOKIE)?.value;
+
+  if (requested !== null) {
+    const url = req.nextUrl.clone();
+    url.searchParams.delete("style");
+    if (!isStyle(requested)) return NextResponse.redirect(url);
+    if (requested === "terminal") {
+      url.pathname = `/terminal${pathname}`;
+      return NextResponse.redirect(url);
+    }
+    const res = NextResponse.redirect(url);
+    res.cookies.set(STYLE_COOKIE, requested, COOKIE_OPTS);
+    return res;
+  }
+
+  if (isStyle(pref) && pref !== DEFAULT_STYLE && pref !== "terminal") {
+    const url = req.nextUrl.clone();
+    url.pathname = `/${pref}${pathname}`;
+    return NextResponse.rewrite(url);
+  }
+  return NextResponse.next();
+}
+
 export function middleware(req: NextRequest) {
+  if (req.nextUrl.pathname.startsWith("/blogs")) return blogMiddleware(req);
+
   const shared = req.nextUrl.searchParams.get("edition");
   if (shared !== null) {
     if (!isStyle(shared)) {
@@ -60,4 +94,4 @@ export function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/"] };
+export const config = { matcher: ["/", "/blogs", "/blogs/:slug"] };

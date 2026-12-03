@@ -3,6 +3,7 @@ import { Newsreader } from "next/font/google";
 import { Clarity } from "@/components/analytics/Clarity";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { EditionChooser } from "@/components/site/EditionChooser";
+import { StickyNav } from "@/components/site/StickyNav";
 import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, homeJsonLd } from "@/lib/site";
 import "./site.css";
 
@@ -62,6 +63,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <EditionChooser />
+        <StickyNav />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}

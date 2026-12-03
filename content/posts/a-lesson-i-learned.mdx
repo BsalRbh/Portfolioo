@@ -1,40 +1,47 @@
 ---
-title: "A Lesson I Learned from Building Authentication in Go"
+title: "What Building Authentication in Go Taught Me About Security"
 date: "2025-08-12"
-reading: "07 MIN"
-excerpt: "A short story about debugging, authentication, and what I learned while building a secure backend."
+updated: "2026-12-03"
+excerpt: "My Go login flow passed every test and was still fragile. What went wrong with tokens and middleware, what I changed, and how I'd build auth next time."
+tags: ["Go", "Authentication", "Backend", "Debugging"]
 ---
 
-Building authentication in a backend project taught me that security is not just about making login work. It is about making the system reliable, safe, and easy to maintain as the application grows.
+Building authentication for a Go backend taught me that security is more than making login work. A login flow also has to be reliable, safe, and easy to maintain as the application grows.
 
 ## What I was building
 
-I was working on a backend in Go with a login flow for users. The goal was to create a secure authentication system that could issue a token after successful login and protect private routes after that.
+I was writing a backend in Go with a login flow for users. After a successful login it had to issue a token, and from then on that token had to protect the private routes.
 
-At first, the implementation looked fine on the surface. Users could log in, tokens were being created, and protected endpoints seemed to work in testing. But once I started trying real cases, I began seeing problems that were not obvious in the happy path.
+On the surface it looked finished. Users could log in, tokens were created, and protected endpoints passed my tests. Then I started trying real cases, and problems showed up that the happy path never touched.
 
 ## The problem I hit
 
-The biggest issue was not one dramatic crash. It was a series of small mistakes that made the system less dependable than I expected.
+There was no single dramatic crash. Instead, a series of small mistakes made the system less dependable than I thought it was.
 
-I had to think carefully about how credentials were checked, how login failures were handled, and how I would avoid exposing sensitive information. I also learned that debugging authentication requires patience because the issue is not always in the login handler itself. Sometimes the problem is in the middleware, the token validation logic, or the way the client sends the request.
+I had to think hard about how credentials were checked, how failed logins were handled, and how to avoid leaking sensitive information. I also learned that debugging authentication takes patience, because the fault is often outside the login handler. It can sit in the middleware, in the token validation logic, or in the way the client sends the request.
 
 ## What I changed
 
-The first thing I improved was how I approached debugging. Instead of guessing, I started narrowing the problem step by step, checking inputs, inspecting logs, and isolating the part of the flow that was failing.
+First, I changed how I debugged. I stopped guessing and narrowed the problem down step by step: check the inputs, read the logs, and isolate the part of the flow that fails.
 
-I also paid more attention to security basics. Authentication should happen over HTTPS, passwords should never be handled casually, and protected routes should be guarded through middleware instead of scattered checks everywhere. Once I treated those as requirements instead of nice-to-haves, the code became more trustworthy.
+Second, I treated security basics as requirements:
 
-Finally, I tried to make the structure more maintainable. I separated login logic, token handling, and authorization checks so each part had one clear responsibility. That made the backend easier to read and easier to update later.
+- Authentication only happens over HTTPS.
+- Passwords are never handled casually.
+- Protected routes are guarded by middleware in one place, not by checks scattered through the handlers.
+
+Once those were rules instead of nice-to-haves, the code became something I could trust.
+
+Third, I made the structure easier to maintain. Login logic, token handling, and authorization checks each got their own clear responsibility, which made the backend easier to read and to change later.
 
 ## What I learned
 
-The main lesson was that authentication is both a technical and security problem. A feature can look complete in testing and still be fragile if the implementation is not carefully designed.
+Authentication is a design problem as much as a coding problem. A feature can pass every test and still be fragile if the implementation was not designed with care.
 
-I also learned that debugging becomes much easier when I stop treating bugs as random failures. A structured approach, good logging, and small testable steps save time and reduce frustration. That mindset has helped me not just with authentication, but with backend development in general.
+Debugging also got easier once I stopped treating bugs as random failures. A structured approach, good logging, and small testable steps save time and frustration. I now use that approach across all my backend work, and I wrote more about it in [Lessons from Debugging a Stubborn Bug](/blogs/lessons-from-bugs).
 
-## What I’d do next
+## What I'd do next time
 
-If I build another authentication system, I would start with a clearer plan for security, testing, and error handling from the beginning. I would also review password handling, token expiration, and route protection earlier instead of adding them at the end.
+On my next authentication system I would plan security, testing, and error handling from day one. Password handling, token expiration, and route protection would be designed at the start instead of bolted on at the end.
 
-For me, this experience was a reminder that backend development is about details. The code has to work, but it also has to be built in a way that can be trusted.
+The experience reminded me that backend development lives in the details. The code has to work, and it also has to be built in a way people can trust.
