@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPostsMeta();
   const latestPost = posts[0]?.date ? new Date(posts[0].date) : new Date();
   return [
-    { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/`, lastModified: latestPost, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE_URL}/blogs`, lastModified: latestPost, changeFrequency: "monthly", priority: 0.8 },
     ...posts.map((p) => ({
       url: `${SITE_URL}/blogs/${p.slug}`,

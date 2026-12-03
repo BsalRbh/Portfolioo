@@ -62,8 +62,10 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function() {
   try {
-    var t = localStorage.getItem('theme');
+    // Same choice lib/visualMode.ts makes: "?theme=" first, then the saved mode.
+    var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('visual-mode');
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    else if (/^(crt|newspaper|blueprint|neon)$/.test(t || '')) document.documentElement.classList.add(t);
     if (sessionStorage.getItem('boot-played') || location.hash === '#writing') {
       document.documentElement.setAttribute('data-boot-skip', '1');
     }

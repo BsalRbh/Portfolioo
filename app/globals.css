@@ -1594,6 +1594,21 @@ body::before {
   font-size: 14px;
 }
 
+/* Explanatory copy under the image converter */
+.ic-about {
+  margin-top: 56px;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--paper-dim);
+}
+.ic-about h2 { margin: 32px 0 10px; font-size: 18px; color: var(--paper); }
+.ic-about h3 { margin: 20px 0 6px; font-size: 15px; color: var(--paper); }
+.ic-about p, .ic-about ul { margin: 0 0 12px; }
+.ic-about ul { padding-left: 20px; list-style: disc; }
+.ic-about a { color: var(--accent); }
+.ic-about strong { color: var(--paper); }
+
 /* Tools index grid (/tools) */
 .tools-grid {
   list-style: none;
