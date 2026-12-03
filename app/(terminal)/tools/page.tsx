@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TOOLS } from "@/lib/tools";
 import { ContactFooter } from "@/components/sections/ContactFooter";
+import { ldJson } from "@/lib/blog";
 
 const SITE_URL = "https://bishalrajbahak.com.np";
 const AUTHOR_NAME = "Bishal Rajbahak";
@@ -16,19 +17,31 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/tools`,
     title: "Tools",
     description: "Small, free, browser-only utilities. Nothing is uploaded.",
-    siteName: `${AUTHOR_NAME} — Portfolio`,
+    siteName: AUTHOR_NAME,
+    images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
+    images: [`${SITE_URL}/opengraph-image`],
     title: "Tools",
     description: "Small, free, browser-only utilities. Nothing is uploaded.",
   },
   robots: { index: true, follow: true },
 };
 
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE_URL}/tools` },
+  ],
+};
+
 export default function ToolsPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbJsonLd) }} />
       <main className="ic-page">
         <header className="ic-head">
           <div className="ic-meta">TOOLS · BROWSER-ONLY · NOTHING UPLOADED</div>

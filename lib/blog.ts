@@ -72,7 +72,9 @@ export function postMetadata(post: Post | undefined): Metadata {
   const url = `${SITE_URL}/blogs/${post.slug}`;
   const image = `${SITE_URL}/blogs/${post.slug}/og.png`;
   return {
-    title: post.title,
+    // Skip the " — Bishal Rajbahak" template: post titles are already ~55-60
+    // chars and Google truncates anything longer.
+    title: { absolute: post.title },
     description: post.excerpt,
     keywords: post.tags.length ? post.tags : undefined,
     alternates: { canonical: url, types: RSS },
@@ -92,10 +94,33 @@ export function postMetadata(post: Post | undefined): Metadata {
   };
 }
 
+/** Plain text from a markdown answer: drops links, code ticks and emphasis. */
+function stripMarkdown(md: string): string {
+  return md
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[`*_]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** "### Question" + answer pairs under a post's "## Frequently asked questions". */
+function faqItems(content: string): { q: string; a: string }[] {
+  const section = content.split(/^## Frequently asked questions\s*$/m)[1]?.split(/^## /m)[0];
+  if (!section) return [];
+  return section
+    .split(/^### /m)
+    .slice(1)
+    .map((block) => {
+      const [q, ...rest] = block.split("\n");
+      return { q: stripMarkdown(q), a: stripMarkdown(rest.join("\n")) };
+    })
+    .filter((f) => f.q && f.a);
+}
+
 export function postJsonLd(post: Post) {
   const url = `${SITE_URL}/blogs/${post.slug}`;
-  return {
-    "@context": "https://schema.org",
+  const faqs = faqItems(post.content);
+  const posting = {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
@@ -110,6 +135,32 @@ export function postJsonLd(post: Post) {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     image: `${SITE_URL}/blogs/${post.slug}/og.png`,
     url,
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: BLOG_TITLE, item: `${SITE_URL}/blogs` },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
+  if (!faqs.length) return { "@context": "https://schema.org", "@graph": [posting, breadcrumb] };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      posting,
+      breadcrumb,
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        url,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
   };
 }
 

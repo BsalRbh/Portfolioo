@@ -13,6 +13,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const SAME_AS = [
   "https://www.linkedin.com/in/bishalrajbahak",
+  "https://github.com/BsalRbh",
   "https://www.facebook.com/bsal.rbh/",
   "https://www.instagram.com/bsal.rbh/",
 ];
