@@ -44,6 +44,28 @@ When I face a difficult bug now, I follow the same steps:
 
 That process saves time and frustration, and it usually leads to a better fix.
 
+## Frequently asked questions
+
+### What is the first step in debugging a hard bug?
+
+Reproduce it reliably. If you can't make the bug happen on demand, you can't tell whether a fix worked. Find the exact steps, data or conditions that trigger it before you change any code.
+
+### How do you debug a bug that has no error message?
+
+Compare what you expect with what actually happens at each step. Log the inputs, outputs and state changes along the flow, and find the first point where they differ from what you expected. That point is usually close to the real cause.
+
+### Why do intermittent bugs take so long to fix?
+
+Because they only fail under certain conditions, so the obvious suspects often look fine when you check them. The fix is usually simple once found; the time goes into narrowing down which conditions trigger the failure.
+
+### How do I stop guessing when debugging?
+
+Write down what the evidence actually shows before you change anything, and only change one thing at a time. If a fix "partly works", treat that as a clue that you haven't found the root cause yet.
+
+### What's the difference between fixing a symptom and fixing the root cause?
+
+A symptom fix makes the visible problem go away, for example by adding a check where the bad value shows up. A root-cause fix stops the bad value from being created in the first place, so the same bug can't reappear somewhere else.
+
 ## Closing thoughts
 
 This bug was annoying while I was solving it, and it became one of the most useful things I learned from. Good developers still get stuck. What sets them apart is that they keep going until they understand the problem.

@@ -45,3 +45,25 @@ Debugging also got easier once I stopped treating bugs as random failures. A str
 On my next authentication system I would plan security, testing, and error handling from day one. Password handling, token expiration, and route protection would be designed at the start instead of bolted on at the end.
 
 The experience reminded me that backend development lives in the details. The code has to work, and it also has to be built in a way people can trust.
+
+## Frequently asked questions
+
+### Where should authentication checks live in a Go web app?
+
+In middleware, in one place. Wrapping protected routes with a single middleware that validates the token means every handler gets the same check, and nobody can forget it on a new route. Handlers then only deal with an already-verified user.
+
+### Why do login flows pass tests but still fail in real use?
+
+Tests usually cover the happy path: correct credentials, valid token. Real problems sit around it: expired tokens, malformed headers, failed logins, and clients that send the request differently than you expected. Test those edge cases on purpose.
+
+### How should a login endpoint handle failed attempts?
+
+Return the same generic error whether the email or the password was wrong, so the response doesn't reveal which accounts exist. Log the details on the server for debugging, never in the response sent to the client.
+
+### Does authentication have to run over HTTPS?
+
+Yes. Without HTTPS, passwords and tokens travel in plain text and anyone on the network path can read them. Treat HTTPS as a requirement for any login flow, including staging environments that use real accounts.
+
+### How do I debug authentication problems in Go?
+
+Narrow it down step by step instead of guessing. Check what the client actually sends, log what the middleware receives, and confirm what token validation returns. The fault is often in the middleware or the client request, not the login handler itself.
