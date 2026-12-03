@@ -24,7 +24,13 @@ export const person = {
   name: AUTHOR,
   alternateName: "बिशाल राजबाहक",
   url: SITE_URL,
-  image: `${SITE_URL}/opengraph-image`,
+  image: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/bishal-rajbahak.jpg`,
+    width: 512,
+    height: 512,
+    caption: AUTHOR,
+  },
   email: "mailto:bsl.rbh@gmail.com",
   jobTitle: "Full-Stack Developer",
   description:
