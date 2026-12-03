@@ -7,7 +7,7 @@ tags: ["Next.js", "Middleware", "React", "SEO"]
 
 My portfolio has four completely different designs, and every visitor picks one. Kathmandu is red brick and temple roofs. Tempo Dash is a small driving game. Ledger looks like an accountant's ruled book. Terminal is keyboard-driven with CRT effects. They share content and nothing else: different layouts, fonts, components and interactions.
 
-The whole switch runs on one cookie, one `middleware.ts` and a handful of static routes. No theme provider, no flash of the wrong design, and every page is still pre-rendered at build time.
+The whole switch runs on one cookie, one [`middleware.ts`](https://nextjs.org/docs/15/app/api-reference/file-conventions/middleware) and a handful of static routes. No theme provider, no flash of the wrong design, and every page is still pre-rendered at build time.
 
 Most guides on Next.js themes are about colours. Libraries like `next-themes` swap CSS variables for light, dark or a few named palettes, which is perfect when the layout stays the same. Guides on middleware rewrites, on the other hand, are almost always about A/B testing, where the server assigns the variant and the visitor never knows. This article covers the case in between: the visitor chooses between whole designs, and the choice has to survive page loads, share links, deep pages like the blog, and Google. You can try it right now with the **Edition** button in the bottom corner of this page.
 

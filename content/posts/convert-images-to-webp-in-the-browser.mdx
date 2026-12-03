@@ -39,7 +39,7 @@ const srcUrl = URL.createObjectURL(file);
 const img = await loadImage(srcUrl);
 ```
 
-`URL.createObjectURL` gives the `File` from the file input or drag and drop a temporary URL that only exists in this tab. The `<img>` element decodes it using the browser's own decoders, which means the input can be anything the browser can display.
+[`URL.createObjectURL`](https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static) gives the `File` from the file input or drag and drop a temporary URL that only exists in this tab. The `<img>` element decodes it using the browser's own decoders, which means the input can be anything the browser can display.
 
 ### Step 2: draw it on a canvas at full size
 
@@ -67,7 +67,7 @@ const blob: Blob = await new Promise((resolve, reject) => {
 });
 ```
 
-`toBlob` is the important call. The second argument is the output format, and the third is the quality for lossy formats. Prefer it over `toDataURL`: `toDataURL` returns a base64 string about a third larger than the binary data, and building that string for a big photo is slow and memory-hungry. A `Blob` can go straight into a download link.
+[`toBlob`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob) is the important call. The second argument is the output format, and the third is the quality for lossy formats. Prefer it over `toDataURL`: `toDataURL` returns a base64 string about a third larger than the binary data, and building that string for a big photo is slow and memory-hungry. A `Blob` can go straight into a download link.
 
 ## Choosing the quality setting
 
@@ -79,6 +79,19 @@ Two things to know about quality:
 - Re-encoding never adds detail back. Converting a JPEG to WebP decodes the JPEG, artifacts included, and compresses that again. Start from the best original you have.
 
 The tool shows the before and after size for every file, along with the percentage saved. Converting a PNG screenshot to WebP often makes it far smaller; converting an already small JPEG can sometimes make it bigger. Showing the number lets people decide for themselves.
+
+Which format to pick depends on the image:
+
+<div className="post-table">
+<table>
+<thead><tr><th>Format</th><th>Compression</th><th>Transparency</th><th>Quality slider</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>WebP</td><td>Lossy or lossless</td><td>Yes</td><td>Applies</td><td>Images on websites</td></tr>
+<tr><td>JPEG</td><td>Lossy</td><td>No</td><td>Applies</td><td>Photos for tools that only accept JPEG</td></tr>
+<tr><td>PNG</td><td>Lossless</td><td>Yes</td><td>Ignored</td><td>Screenshots, logos, pixel-exact graphics</td></tr>
+</tbody>
+</table>
+</div>
 
 ## Transparency: the black background bug
 

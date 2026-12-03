@@ -24,7 +24,7 @@ I had to think hard about how credentials were checked, how failed logins were h
 
 First, I changed how I debugged. I stopped guessing and narrowed the problem down step by step: check the inputs, read the logs, and isolate the part of the flow that fails.
 
-Second, I treated security basics as requirements:
+Second, I treated security basics as requirements. The [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) is a good checklist for these:
 
 - Authentication only happens over HTTPS.
 - Passwords are never handled casually.
