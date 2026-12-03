@@ -41,6 +41,18 @@ function extFor(format: OutFormat): string {
   return FORMATS.find((f) => f.value === format)!.ext;
 }
 
+function labelFor(format: OutFormat): string {
+  return FORMATS.find((f) => f.value === format)!.label;
+}
+
+// Browsers that can't encode a format don't throw: toBlob/toDataURL quietly
+// fall back to PNG. A 1×1 export reveals what the browser really produces.
+function canEncode(type: OutFormat): boolean {
+  const c = document.createElement("canvas");
+  c.width = c.height = 1;
+  return c.toDataURL(type).startsWith(`data:${type}`);
+}
+
 // (resize removed — images are re-encoded at their native dimensions)
 
 // Load a File into an HTMLImageElement via an object URL.
@@ -58,6 +70,9 @@ export function ImageConverter() {
   const [format, setFormat] = useState<OutFormat>("image/webp");
   const [quality, setQuality] = useState(0.82);
   const [dragging, setDragging] = useState(false);
+  // Formats this browser can't encode. Detected after mount (needs a canvas),
+  // so the server render and first client render match.
+  const [unsupported, setUnsupported] = useState<Set<OutFormat>>(new Set());
 
   const idRef = useRef(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -76,6 +91,14 @@ export function ImageConverter() {
       URL.revokeObjectURL(url);
       urlsRef.current.delete(url);
     }
+  }, []);
+
+  useEffect(() => {
+    const missing = new Set(FORMATS.map((f) => f.value).filter((v) => !canEncode(v)));
+    setUnsupported(missing);
+    setFormat((current) =>
+      missing.has(current) ? FORMATS.find((f) => !missing.has(f.value))?.value ?? current : current
+    );
   }, []);
 
   useEffect(() => {
@@ -138,6 +161,10 @@ export function ImageConverter() {
             lossy ? quality : undefined
           );
         });
+        // Guard against the silent PNG fallback: never save a PNG as ".webp".
+        if (blob.type !== format) {
+          throw new Error(`this browser can't create ${labelFor(format)} files`);
+        }
 
         const outUrl = trackUrl(URL.createObjectURL(blob));
         const outName = `${baseName(item.name)}.${extFor(format)}`;
@@ -269,6 +296,8 @@ export function ImageConverter() {
                 className={"ic-seg" + (format === f.value ? " active" : "")}
                 onClick={() => setFormat(f.value)}
                 type="button"
+                disabled={unsupported.has(f.value)}
+                title={unsupported.has(f.value) ? `Your browser can't create ${f.label} files` : undefined}
               >
                 {f.label}
               </button>

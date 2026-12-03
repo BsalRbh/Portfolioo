@@ -1,34 +1,15 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { IBM_Plex_Mono, IBM_Plex_Sans_Condensed, Reenie_Beanie } from "next/font/google";
+import { mono, cond, hand } from "./fonts";
 import { EditionSwitcher } from "@/components/site/EditionSwitcher";
+import { FooterContact } from "@/components/site/FooterContact";
 import { InboxNote } from "@/components/site/InboxNote";
 import { EDUCATION, EXPERIENCE, PRINCIPLES, PROFILE, SERVICES, WORK } from "@/lib/content";
 import { getAllPostsMeta } from "@/lib/posts";
+import { blogIndexHref, editionNav, postHref } from "@/lib/blog";
 import { LedgerInk } from "./LedgerInk";
 import "./ledger.css";
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--lg-mono",
-  display: "swap",
-});
-
-const cond = IBM_Plex_Sans_Condensed({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
-  variable: "--lg-cond",
-  display: "swap",
-});
-
-const hand = Reenie_Beanie({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--lg-hand",
-  display: "swap",
-});
+import "./blog.css";
 
 // Hero "statement of account" — posted line by line on load.
 const STATEMENT = [
@@ -62,13 +43,7 @@ const T_ACCOUNT = [
   },
 ];
 
-const NAV = [
-  { href: "#work", label: "Work" },
-  { href: "#story", label: "Story" },
-  { href: "#experience", label: "Experience" },
-  { href: "#writing", label: "Writing" },
-  { href: "#contact", label: "Contact" },
-];
+const NAV = editionNav("ledger", "");
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -88,7 +63,7 @@ export default function LedgerPage() {
       </a>
 
       <div className="lg-book">
-        <header className="lg-masthead">
+        <header className="lg-masthead" data-sticky-nav>
           <a href="#main" className="lg-masthead__title">
             <span className="lg-mono">Ledger</span> Bishal Rajbahak
           </a>
@@ -337,7 +312,7 @@ export default function LedgerPage() {
                 {posts.map((p) => (
                   <li key={p.slug}>
                     <time dateTime={p.date}>{p.dateDisplay}</time>
-                    <Link href={`/blogs/${p.slug}`}>
+                    <Link href={postHref("ledger", p.slug)}>
                       <strong>{p.title}</strong>
                       <span>{p.excerpt}</span>
                     </Link>
@@ -345,6 +320,9 @@ export default function LedgerPage() {
                   </li>
                 ))}
               </ol>
+              <p className="lg-posts__all">
+                <Link href={blogIndexHref("ledger")}>All correspondence →</Link>
+              </p>
             </section>
           )}
 
@@ -401,6 +379,7 @@ export default function LedgerPage() {
 
         <footer className="lg-footer">
           <p>© {year} Bishal Rajbahak</p>
+          <FooterContact />
           <p>
             <Link href="/tools">Free tools</Link>
           </p>

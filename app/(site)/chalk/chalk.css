@@ -1,0 +1,1109 @@
+/* Chalkboard edition — the teacher's edition. A slate-green board inside a
+   wooden frame; everything written in chalk. Write-on and draw-in animation
+   is driven by ChalkBoard.tsx toggling .is-w on [data-w] elements. */
+
+.v-chalk {
+  --ck-board: #263e32;
+  --ck-board-deep: #1b2e25;
+  --ck-chalk: #ece9dd;
+  --ck-muted: rgba(236, 233, 221, 0.62);
+  --ck-faint: rgba(236, 233, 221, 0.2);
+  --ck-yellow: #f3d36b;
+  --ck-pink: #f2a3b5;
+  --ck-blue: #9fd0e8;
+  --ck-wood: #7a5230;
+  --ck-wood-dark: #4f3218;
+  --ck-frame: 12px;
+  --ck-rough: 255px 15px 225px 15px / 15px 225px 15px 255px;
+
+  /* themes the shared edition switcher */
+  --ed-bg: #1f3329;
+  --ed-fg: var(--ck-chalk);
+  --ed-muted: var(--ck-muted);
+  --ed-accent: var(--ck-yellow);
+  --ed-line: rgba(236, 233, 221, 0.22);
+  --ed-font: var(--ck-hand), cursive;
+  --ed-radius: 6px;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: var(--ck-chalk);
+  font-family: var(--ck-hand), "Segoe Print", cursive;
+  font-weight: 300;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  background:
+    /* ghosts of yesterday's lessons, half rubbed out */
+    radial-gradient(ellipse 40% 18% at 18% 12%, rgba(255, 255, 255, 0.045), transparent 70%),
+    radial-gradient(ellipse 30% 14% at 82% 34%, rgba(255, 255, 255, 0.035), transparent 70%),
+    radial-gradient(ellipse 45% 16% at 30% 62%, rgba(255, 255, 255, 0.03), transparent 70%),
+    radial-gradient(ellipse 35% 20% at 75% 88%, rgba(255, 255, 255, 0.04), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 30%, var(--ck-board), var(--ck-board-deep) 120%);
+  background-color: var(--ck-board);
+  -webkit-font-smoothing: antialiased;
+}
+.v-chalk ::selection {
+  background: var(--ck-yellow);
+  color: var(--ck-board-deep);
+}
+
+/* The wooden frame round the board. */
+.v-chalk::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  border: var(--ck-frame) solid var(--ck-wood);
+  border-image: linear-gradient(135deg, #8c5f37, var(--ck-wood-dark) 30%, #8c5f37 55%, var(--ck-wood-dark) 80%, #8c5f37) 1;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 0 60px rgba(0, 0, 0, 0.45);
+}
+
+.v-chalk a {
+  color: inherit;
+}
+/* :where() keeps the resets at class strength, so component rules below win. */
+.v-chalk :where(h1, h2, h3) {
+  margin: 0;
+  font-weight: 700;
+}
+.v-chalk :where(p, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+.v-chalk :where(ol, ul) {
+  list-style: none;
+}
+
+/* Chalk grain on the big lettering and the doodles. */
+.v-chalk h1,
+.v-chalk h2,
+.ck-eq,
+.ck-doodle,
+.ck-office__email,
+.ck-footer__dismissed,
+.ck-numline strong,
+.ck-points__n {
+  filter: url(#ck-grain) drop-shadow(0 0 1.5px rgba(236, 233, 221, 0.35));
+}
+
+.ck-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ck-skip {
+  position: absolute;
+  left: 20px;
+  top: -60px;
+  z-index: 70;
+  padding: 8px 14px;
+  background: var(--ck-chalk);
+  color: var(--ck-board-deep) !important;
+}
+.ck-skip:focus {
+  top: 20px;
+}
+.v-chalk :focus-visible {
+  outline: 2px dashed var(--ck-yellow);
+  outline-offset: 4px;
+}
+
+/* ───────────────────────── Write-on ───────────────────────── */
+/* Text is revealed by sliding a soft-edged mask (the chalk tip) left to right.
+   A mask, not clip-path: IntersectionObserver treats fully clipped elements as
+   invisible, so they would never be told to appear. The padding/negative
+   margin pair gives descenders and slanted letters room inside the mask. */
+span[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
+  display: inline-block;
+}
+.v-chalk [data-w]:not([data-w="fade"]):not([data-w="draw"]) {
+  padding: 0.18em 0.12em;
+  margin: -0.18em -0.12em;
+}
+p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
+  width: fit-content;
+}
+/* Only hide what JS will write back in, and only for visitors who want motion. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .v-chalk [data-w]:not([data-w="fade"]):not([data-w="draw"]) {
+    -webkit-mask: linear-gradient(90deg, #000 46%, transparent 54%) 100% 0 / 220% 100% no-repeat;
+    mask: linear-gradient(90deg, #000 46%, transparent 54%) 100% 0 / 220% 100% no-repeat;
+    transition:
+      -webkit-mask-position var(--wd, 800ms) linear var(--wdelay, 0ms),
+      mask-position var(--wd, 800ms) linear var(--wdelay, 0ms);
+  }
+  .v-chalk [data-w].is-w:not([data-w="fade"]):not([data-w="draw"]) {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  .v-chalk [data-w="fade"] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--wd, 700ms) ease var(--wdelay, 0ms),
+      transform var(--wd, 700ms) cubic-bezier(0.2, 0.7, 0.2, 1) var(--wdelay, 0ms);
+  }
+  .v-chalk [data-w="fade"].is-w {
+    opacity: 1;
+    transform: none;
+  }
+  /* Doodles: ChalkBoard.tsx measures each stroke and sets --len before drawing. */
+  .v-chalk [data-w="draw"] path {
+    stroke-dasharray: var(--len, 9999) var(--len, 9999);
+    stroke-dashoffset: var(--len, 9999);
+    transition: stroke-dashoffset var(--wd, 600ms) ease-in-out var(--wdelay, 0ms);
+  }
+  .v-chalk [data-w="draw"].is-w path {
+    stroke-dashoffset: 0;
+  }
+  .v-chalk [data-w="draw"].is-drawn path {
+    stroke-dasharray: none;
+    transition: none;
+  }
+}
+
+/* ───────────────────────── Doodles ───────────────────────── */
+.ck-doodle {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.ck-doodle path {
+  fill: none;
+  stroke: var(--ck-chalk);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+.ck-doodle--yellow path {
+  stroke: var(--ck-yellow);
+}
+.ck-doodle--pink path {
+  stroke: var(--ck-pink);
+}
+.ck-doodle--blue path {
+  stroke: var(--ck-blue);
+}
+
+/* ───────────────────────── Canvases & layers ───────────────────────── */
+.ck-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.ck-canvas--draw {
+  z-index: 0;
+}
+.ck-canvas--dust {
+  z-index: 45;
+}
+.ck-board {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(var(--ck-frame) + 18px) clamp(22px, 5vw, 60px) 150px;
+}
+
+/* Cursors: a stick of the chosen chalk, the duster, or the plain pointer. */
+.v-chalk[data-tool="white"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(-45 16 16)'%3E%3Crect x='3' y='12.5' width='26' height='7' rx='2.5' fill='%23f4f1e6' stroke='rgba(0,0,0,.4)'/%3E%3C/g%3E%3C/svg%3E") 6 26, crosshair;
+}
+.v-chalk[data-tool="yellow"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(-45 16 16)'%3E%3Crect x='3' y='12.5' width='26' height='7' rx='2.5' fill='%23f3d36b' stroke='rgba(0,0,0,.4)'/%3E%3C/g%3E%3C/svg%3E") 6 26, crosshair;
+}
+.v-chalk[data-tool="pink"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(-45 16 16)'%3E%3Crect x='3' y='12.5' width='26' height='7' rx='2.5' fill='%23f2a3b5' stroke='rgba(0,0,0,.4)'/%3E%3C/g%3E%3C/svg%3E") 6 26, crosshair;
+}
+.v-chalk[data-tool="blue"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(-45 16 16)'%3E%3Crect x='3' y='12.5' width='26' height='7' rx='2.5' fill='%239fd0e8' stroke='rgba(0,0,0,.4)'/%3E%3C/g%3E%3C/svg%3E") 6 26, crosshair;
+}
+.v-chalk[data-tool="eraser"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Crect x='2' y='2' width='36' height='13' rx='3' fill='%238c5f37' stroke='rgba(0,0,0,.4)'/%3E%3Crect x='2' y='14' width='36' height='9' rx='2' fill='%23c9c4b8' stroke='rgba(0,0,0,.4)'/%3E%3C/svg%3E") 20 18, cell;
+}
+.v-chalk:not([data-tool="hand"]) .ck-board {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.v-chalk a,
+.v-chalk button,
+.v-chalk summary {
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  /* Holding a chalk on a touch screen: the finger draws instead of scrolling. */
+  .v-chalk:not([data-tool="hand"]) {
+    touch-action: none;
+  }
+}
+
+/* ───────────────────────── Top bar ───────────────────────── */
+.ck-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--ck-faint);
+}
+.ck-top__title {
+  font-family: var(--ck-sketch), cursive;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ck-top__ed {
+  margin-right: 6px;
+  padding: 1px 8px;
+  font-family: var(--ck-hand), cursive;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ck-yellow);
+  border: 1.5px solid currentColor;
+  border-radius: var(--ck-rough);
+  vertical-align: 3px;
+}
+.ck-top nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+.ck-top nav a {
+  font-weight: 400;
+  text-decoration: none;
+  background: linear-gradient(var(--ck-yellow), var(--ck-yellow)) 0 100% / 0 2px no-repeat;
+  transition: background-size 250ms ease;
+}
+.ck-top nav a:hover {
+  background-size: 100% 2px;
+}
+
+/* ───────────────────────── Hero ───────────────────────── */
+.ck-hero {
+  position: relative;
+  min-height: calc(100svh - 70px);
+  padding: clamp(28px, 7vh, 80px) 0 120px;
+}
+.ck-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  white-space: nowrap;
+  color: var(--ck-muted);
+  font-weight: 400;
+}
+.ck-hero__date {
+  text-align: right;
+  text-decoration: underline;
+  text-decoration-color: var(--ck-faint);
+  text-underline-offset: 6px;
+}
+.ck-hero__hello {
+  margin-top: clamp(28px, 6vh, 60px);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 400;
+  color: var(--ck-muted);
+}
+.ck-hero__name {
+  margin-top: 4px;
+  font-family: var(--ck-sketch), cursive;
+  font-size: clamp(3.4rem, 12vw, 9.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.ck-hero__underline {
+  width: min(640px, 82%);
+  height: 20px;
+  margin-top: 6px;
+}
+.ck-hero__underline path {
+  stroke: var(--ck-yellow);
+  stroke-width: 3.2;
+}
+.ck-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em 0.5em;
+  margin-top: clamp(24px, 5vh, 44px);
+  font-size: clamp(1.4rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ck-eq__op {
+  color: var(--ck-yellow);
+}
+.ck-eq__result {
+  position: relative;
+  padding: 0 0.15em;
+}
+.ck-eq__circle {
+  position: absolute;
+  left: -9%;
+  top: -32%;
+  width: 118%;
+  height: 164%;
+}
+.ck-hero__body {
+  max-width: 640px;
+  margin-top: clamp(28px, 5vh, 48px);
+}
+.ck-lede {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  color: var(--ck-chalk);
+}
+.ck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 28px;
+}
+.ck-btn {
+  display: inline-block;
+  padding: 10px 26px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2.5px solid var(--ck-chalk);
+  border-radius: var(--ck-rough);
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+.ck-btn:hover {
+  background: rgba(236, 233, 221, 0.1);
+  transform: rotate(-1.5deg) scale(1.03);
+}
+.ck-textlink {
+  font-weight: 400;
+  text-decoration: underline wavy var(--ck-faint);
+  text-underline-offset: 6px;
+}
+.ck-textlink:hover {
+  text-decoration-color: var(--ck-pink);
+}
+/* Pinned just above the tray it points at; hidden after the first stroke or scroll. */
+.ck-hint {
+  position: fixed;
+  z-index: 50;
+  left: calc(var(--ck-frame) + 26px);
+  bottom: calc(var(--ck-frame) + 70px);
+  pointer-events: none;
+  max-width: 260px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ck-pink);
+  rotate: -3deg;
+}
+.ck-hint.is-gone {
+  opacity: 0 !important;
+  transition: opacity 500ms ease !important;
+}
+.ck-hint__arrow {
+  width: 30px;
+  height: 40px;
+  margin: 4px 0 0 14px;
+}
+@media (pointer: coarse) {
+  .ck-hint {
+    display: none;
+  }
+}
+
+/* ───────────────────────── Lessons ───────────────────────── */
+.ck-lesson {
+  margin-top: clamp(80px, 13vw, 170px);
+  scroll-margin-top: 30px;
+}
+.ck-lesson__head {
+  margin-bottom: clamp(30px, 5vw, 52px);
+}
+.ck-lesson__kicker {
+  font-weight: 400;
+  color: var(--ck-muted);
+}
+.ck-lesson h2 {
+  font-family: var(--ck-sketch), cursive;
+  font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+  line-height: 1;
+}
+.ck-lesson__underline {
+  width: min(300px, 70%);
+  height: 14px;
+  margin-top: 8px;
+}
+.ck-subhead {
+  margin: 64px 0 22px;
+  font-family: var(--ck-sketch), cursive;
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+}
+
+/* Lesson 1 — numbered points */
+.ck-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 4vw, 48px);
+}
+.ck-points li {
+  position: relative;
+  display: flex;
+  gap: 14px;
+}
+.ck-points__n {
+  font-family: var(--ck-sketch), cursive;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--ck-yellow);
+}
+.ck-points h3 {
+  margin-bottom: 6px;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+.ck-points p {
+  color: var(--ck-muted);
+}
+.ck-points__tick {
+  position: absolute;
+  right: -6px;
+  top: -14px;
+  width: 30px;
+  height: 30px;
+}
+
+/* Lesson 2 — worked examples */
+.ck-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 52px);
+}
+.ck-example {
+  position: relative;
+  padding: clamp(22px, 3vw, 34px);
+}
+.ck-example__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ck-example__frame path {
+  stroke-width: 2;
+  opacity: 0.7;
+}
+.ck-example__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 400;
+  color: var(--ck-muted);
+}
+.ck-example__year {
+  padding: 0 10px;
+  color: var(--ck-yellow);
+  border: 1.5px solid rgba(243, 211, 107, 0.7);
+  border-radius: var(--ck-rough);
+}
+.ck-example h3 {
+  margin-top: 8px;
+  font-family: var(--ck-sketch), cursive;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.1;
+}
+.ck-example__context {
+  margin: 2px 0 12px;
+  font-style: italic;
+  color: var(--ck-muted);
+}
+.ck-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+  margin-top: 20px;
+}
+.ck-diagram__step {
+  display: inline-flex;
+  align-items: center;
+}
+.ck-diagram__node {
+  padding: 2px 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ck-blue);
+  border: 1.5px solid rgba(159, 208, 232, 0.75);
+  border-radius: var(--ck-rough);
+}
+.ck-diagram__arrow {
+  display: inline-block;
+  width: 40px;
+  height: 16px;
+  margin: 0 4px;
+}
+
+/* Lesson 3 — the number line */
+.ck-story {
+  max-width: 680px;
+  font-size: 1.22rem;
+}
+.ck-numline {
+  position: relative;
+  height: 300px;
+  margin: 40px 0 20px;
+}
+.ck-numline__axis {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 40px;
+  translate: 0 -50%;
+}
+.ck-numline ol {
+  position: absolute;
+  inset: 0;
+}
+.ck-numline li {
+  position: absolute;
+  top: 50%;
+  left: var(--pos);
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.25;
+  translate: -50% calc(-100% - 16px);
+}
+.ck-numline li.is-below {
+  translate: -50% 16px;
+}
+.ck-numline__tick {
+  position: absolute;
+  left: calc(50% - 1px);
+  bottom: -26px;
+  width: 2.5px;
+  height: 20px;
+  background: var(--ck-chalk);
+  border-radius: 2px;
+}
+.is-below .ck-numline__tick {
+  top: -26px;
+  bottom: auto;
+}
+.ck-numline strong {
+  font-family: var(--ck-sketch), cursive;
+  font-size: 1.7rem;
+  color: var(--ck-yellow);
+}
+.ck-numline__now strong {
+  color: var(--ck-pink);
+}
+.ck-numline__label {
+  font-weight: 700;
+}
+.ck-numline__note {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ck-muted);
+}
+.is-below strong {
+  order: -1;
+}
+
+.ck-rules {
+  max-width: 760px;
+  margin: 70px auto 0;
+  padding: clamp(24px, 4vw, 40px);
+  border: 2px solid rgba(236, 233, 221, 0.55);
+  border-radius: var(--ck-rough);
+  rotate: -0.6deg;
+}
+.ck-rules__title {
+  font-family: var(--ck-sketch), cursive;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ck-rules__underline {
+  width: 220px;
+  height: 12px;
+  margin: 4px auto 22px;
+}
+.ck-rules ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.ck-rules li {
+  margin-top: 12px;
+  padding-left: 6px;
+}
+.ck-rules li::marker {
+  font-weight: 700;
+  color: var(--ck-yellow);
+}
+.ck-rules strong {
+  font-weight: 700;
+}
+
+/* Lesson 4 — the register */
+.ck-register li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 6px 28px;
+  padding: 20px 0;
+  border-bottom: 1px dashed var(--ck-faint);
+}
+.ck-register__year {
+  font-weight: 400;
+  color: var(--ck-muted);
+}
+.ck-register h3 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+.ck-register__org {
+  margin-bottom: 4px;
+  font-style: italic;
+  color: var(--ck-muted);
+}
+.ck-register--compact h3 {
+  font-size: 1.15rem;
+}
+.ck-present {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 0 10px;
+  font-size: 1rem;
+  color: var(--ck-pink);
+  border: 1.5px solid currentColor;
+  border-radius: var(--ck-rough);
+  rotate: -4deg;
+}
+
+/* Homework (writing) */
+.ck-homework li a {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  align-items: baseline;
+  padding: 20px 0;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--ck-faint);
+}
+.ck-homework__q {
+  font-family: var(--ck-sketch), cursive;
+  font-size: 1.6rem;
+  color: var(--ck-yellow);
+}
+.ck-homework__body strong {
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  transition: translate 200ms ease;
+}
+.ck-homework__body span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ck-muted);
+}
+.ck-homework__meta {
+  font-size: 0.95rem;
+  color: var(--ck-muted);
+  white-space: nowrap;
+}
+.ck-homework li a:hover strong {
+  translate: 8px 0;
+  text-decoration: underline wavy var(--ck-pink);
+  text-underline-offset: 6px;
+}
+.ck-homework__all {
+  margin-top: 22px;
+  font-weight: 700;
+}
+
+/* Pop quiz */
+.ck-quiz {
+  max-width: 760px;
+}
+.ck-quiz__q {
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 400;
+}
+.ck-quiz__opts {
+  margin-top: 18px;
+}
+.ck-quiz__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 1.25rem;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+.ck-quiz__opt:not([aria-disabled="true"]):hover {
+  color: var(--ck-yellow);
+}
+.ck-quiz__opt[aria-disabled="true"] {
+  cursor: default;
+}
+.ck-quiz__letter {
+  font-weight: 700;
+  color: var(--ck-muted);
+}
+.ck-quiz__mark {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  overflow: visible;
+  filter: url(#ck-grain);
+}
+.ck-quiz__mark path {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  animation: ck-draw 450ms ease-out both;
+}
+.ck-quiz__mark--right path {
+  stroke: var(--ck-yellow);
+}
+.ck-quiz__mark--wrong path {
+  stroke: var(--ck-pink);
+}
+@keyframes ck-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.ck-quiz__result {
+  min-height: 1.6em;
+  margin-top: 14px;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ck-yellow);
+}
+
+/* Office hours (contact) */
+.ck-office__lede {
+  max-width: 600px;
+  font-size: 1.3rem;
+}
+.ck-office__email {
+  margin-top: 30px;
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--ck-sketch), cursive;
+  font-size: clamp(1.7rem, 6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.ck-office__email a {
+  text-decoration: none;
+}
+.ck-office__email a:hover {
+  color: var(--ck-yellow);
+}
+.ck-office__underline {
+  width: 100%;
+  height: 16px;
+  margin-top: 4px;
+}
+.ck-inbox-note {
+  max-width: 560px;
+  margin-top: 28px;
+  color: var(--ck-muted);
+}
+.ck-office__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 22px;
+  font-weight: 700;
+}
+.ck-office__links a {
+  text-decoration: underline wavy var(--ck-faint);
+  text-underline-offset: 6px;
+}
+.ck-office__links a:hover {
+  text-decoration-color: var(--ck-yellow);
+}
+
+/* Footer */
+.ck-footer {
+  margin-top: clamp(100px, 14vw, 180px);
+  padding-top: 30px;
+  text-align: center;
+  border-top: 1px dashed var(--ck-faint);
+}
+.ck-footer__dismissed {
+  margin: 0 auto;
+  font-family: var(--ck-sketch), cursive;
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 700;
+}
+.ck-footer__sign {
+  margin-top: 4px;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--ck-pink);
+  rotate: -3deg;
+}
+.ck-footer__small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 40px;
+  font-size: 0.95rem;
+  color: var(--ck-muted);
+}
+
+/* ───────────────────────── Chalk tray ───────────────────────── */
+.ck-tray {
+  position: fixed;
+  left: calc(var(--ck-frame) + 14px);
+  bottom: calc(var(--ck-frame) + 12px);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 16px 14px 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 40%),
+    linear-gradient(90deg, #8c5f37, #6b4425 50%, #8c5f37);
+  border-radius: 6px 6px 10px 10px;
+  box-shadow:
+    0 2px 0 var(--ck-wood-dark),
+    0 14px 30px -10px rgba(0, 0, 0, 0.7),
+    inset 0 -6px 0 rgba(0, 0, 0, 0.18);
+  cursor: default;
+}
+.ck-tray button {
+  padding: 0;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  transition:
+    translate 180ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    rotate 180ms ease,
+    box-shadow 180ms ease;
+}
+.ck-tray__chalk {
+  width: 42px;
+  height: 11px;
+  border-radius: 3px 5px 5px 3px;
+  box-shadow:
+    inset 0 -3px 0 rgba(0, 0, 0, 0.12),
+    0 2px 2px rgba(0, 0, 0, 0.35);
+}
+.ck-tray__chalk:nth-child(odd) {
+  rotate: 4deg;
+}
+.ck-tray__chalk:nth-child(even) {
+  rotate: -3deg;
+}
+.ck-tray__chalk--white {
+  background: #f4f1e6;
+}
+.ck-tray__chalk--yellow {
+  background: #f3d36b;
+}
+.ck-tray__chalk--pink {
+  background: #f2a3b5;
+}
+.ck-tray__chalk--blue {
+  background: #9fd0e8;
+}
+.ck-tray__chalk:hover {
+  translate: 0 -3px;
+}
+.ck-tray__chalk[aria-pressed="true"] {
+  translate: 0 -10px;
+  rotate: -14deg;
+  box-shadow:
+    0 0 14px 2px rgba(255, 255, 255, 0.35),
+    0 6px 6px rgba(0, 0, 0, 0.35);
+}
+.ck-tray__duster {
+  width: 46px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #a87447 0 55%, #cfc9bc 55%);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
+}
+.ck-tray__duster:hover {
+  translate: 0 -3px;
+}
+.ck-tray__duster[aria-pressed="true"] {
+  translate: 0 -10px;
+  rotate: -8deg;
+  box-shadow: 0 0 14px 2px rgba(255, 255, 255, 0.25);
+}
+.ck-tray__sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 0 2px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.ck-tray__tool {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 16px !important;
+  line-height: 1;
+  color: var(--ck-chalk);
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 50%;
+}
+.ck-tray__tool:hover {
+  background: rgba(0, 0, 0, 0.38);
+}
+.ck-tray__tool[aria-pressed="true"] {
+  background: var(--ck-chalk);
+  color: var(--ck-wood-dark);
+}
+
+/* ───────────────────────── Responsive ───────────────────────── */
+@media (max-width: 900px) {
+  .ck-points {
+    grid-template-columns: 1fr;
+  }
+  .ck-examples {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .ck-numline {
+    height: auto;
+    margin-top: 30px;
+  }
+  .ck-numline__axis {
+    display: none;
+  }
+  .ck-numline ol {
+    position: static;
+    margin-left: 10px;
+    padding-left: 26px;
+    border-left: 2.5px solid rgba(236, 233, 221, 0.8);
+  }
+  .ck-numline li,
+  .ck-numline li.is-below {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    align-items: flex-start;
+    text-align: left;
+    translate: none;
+    margin-bottom: 22px;
+  }
+  .ck-numline__tick,
+  .is-below .ck-numline__tick {
+    top: 18px;
+    bottom: auto;
+    left: -36px;
+    width: 20px;
+    height: 2.5px;
+  }
+  .is-below strong {
+    order: 0;
+  }
+  .ck-register li {
+    grid-template-columns: 1fr;
+  }
+  .ck-homework li a {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .ck-homework__meta {
+    grid-column: 2;
+  }
+}
+@media (max-width: 640px) {
+  .v-chalk {
+    --ck-frame: 7px;
+    font-size: 1.05rem;
+  }
+  .ck-tray {
+    bottom: calc(var(--ck-frame) + 66px);
+    gap: 6px;
+    padding: 12px 10px 6px;
+  }
+  .ck-tray__chalk {
+    width: 30px;
+  }
+  .ck-hint {
+    display: none;
+  }
+  .ck-tray__duster {
+    width: 34px;
+  }
+  .ck-board {
+    padding-bottom: 190px;
+  }
+}
+
+/* ── Sticky top bar (state from components/site/StickyNav.tsx) ──
+   Sticks just inside the wooden frame. */
+.v-chalk {
+  overflow-x: clip; /* the bar's full-width backing must not widen the page */
+}
+.ck-top {
+  position: sticky;
+  top: var(--ck-frame);
+  z-index: 30;
+  padding-top: 10px;
+  transition: transform 0.3s ease;
+}
+.ck-top::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--ck-board);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.ck-top[data-scrolled]::before {
+  opacity: 1;
+}
+.ck-top[data-hidden] {
+  transform: translateY(calc(-100% - var(--ck-frame)));
+}
+.ck-top nav a[aria-current] {
+  background-size: 100% 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-top,
+  .ck-top::before {
+    transition: none;
+  }
+}

@@ -1165,3 +1165,43 @@ html:has(.v-ledger) {
     display: none;
   }
 }
+
+/* ── Sticky masthead (state from components/site/StickyNav.tsx) ── */
+.v-ledger .lg-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  transition: transform 0.3s ease;
+}
+.v-ledger .lg-masthead::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--lg-paper);
+  box-shadow: 0 1px 0 var(--lg-rule-strong);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.v-ledger .lg-masthead[data-scrolled]::before {
+  opacity: 1;
+}
+.v-ledger .lg-masthead[data-hidden] {
+  transform: translateY(-100%);
+}
+.v-ledger .lg-masthead nav a[aria-current] {
+  color: var(--lg-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--lg-red);
+  text-underline-offset: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-ledger .lg-masthead,
+  .v-ledger .lg-masthead::before {
+    transition: none;
+  }
+}

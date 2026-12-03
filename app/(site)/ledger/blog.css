@@ -1,0 +1,263 @@
+/* Ledger edition — blog pages (index + post). Builds on ledger.css.
+   Body text sits on the paper's 32px rules. */
+
+.v-ledger .lg-posts__all {
+  margin-top: 20px;
+  font-family: var(--lg-mono), ui-monospace, monospace;
+  font-size: 14px;
+  text-align: right;
+}
+.v-ledger .lg-posts__all a {
+  text-decoration: underline;
+  text-decoration-color: var(--lg-red);
+  text-underline-offset: 4px;
+}
+
+.v-ledger .lg-blog {
+  padding-top: 64px;
+}
+.v-ledger .lg-blog__title {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.v-ledger .lg-blog__title--post {
+  max-width: 20em;
+  font-size: clamp(32px, 4.6vw, 50px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.v-ledger .lg-blog__lede {
+  max-width: 40em;
+  margin-top: 12px;
+  font-size: 20px;
+  line-height: 32px;
+  font-style: italic;
+  color: var(--lg-ink-soft);
+}
+
+/* ── The letter ── */
+.v-ledger .lg-letter__meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  border-top: 2px solid var(--lg-ink);
+  border-bottom: 1px solid var(--lg-rule-strong);
+}
+.v-ledger .lg-letter__meta div {
+  padding: 8px 18px 8px 0;
+  margin-right: 18px;
+  border-right: 1.5px solid var(--lg-red);
+}
+.v-ledger .lg-letter__meta div:last-child {
+  border-right: 0;
+}
+.v-ledger .lg-letter__meta dt {
+  font-family: var(--lg-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lg-red);
+}
+.v-ledger .lg-letter__meta dd {
+  font-family: var(--lg-mono), ui-monospace, monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.v-ledger .lg-prose {
+  max-width: 42em;
+  margin-top: 32px;
+  font-size: 19px;
+  line-height: 32px;
+}
+.v-ledger .lg-prose > * + * {
+  margin-top: 32px;
+}
+.v-ledger .lg-prose h2,
+.v-ledger .lg-prose h3,
+.v-ledger .lg-prose h4 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.v-ledger .lg-prose h2 {
+  margin-top: 64px;
+  font-size: 28px;
+  line-height: 32px;
+}
+.v-ledger .lg-prose h2::before {
+  content: "§ ";
+  color: var(--lg-red);
+}
+.v-ledger .lg-prose h3 {
+  font-size: 22px;
+  line-height: 32px;
+}
+.v-ledger .lg-prose h4 {
+  font-size: 19px;
+  line-height: 32px;
+}
+.v-ledger .lg-prose h2 + *,
+.v-ledger .lg-prose h3 + *,
+.v-ledger .lg-prose h4 + * {
+  margin-top: 0;
+}
+.v-ledger .lg-prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--lg-red);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.v-ledger .lg-prose a:hover {
+  color: var(--lg-red);
+}
+.v-ledger .lg-prose strong {
+  font-weight: 700;
+}
+.v-ledger .lg-prose ul,
+.v-ledger .lg-prose ol {
+  padding-left: 1.4em;
+}
+.v-ledger .lg-prose ul {
+  list-style: square;
+}
+.v-ledger .lg-prose ol {
+  padding-left: 2.4em;
+  list-style: decimal-leading-zero;
+}
+.v-ledger .lg-prose li::marker {
+  font-family: var(--lg-mono), ui-monospace, monospace;
+  color: var(--lg-red);
+}
+.v-ledger .lg-prose blockquote {
+  padding-left: 18px;
+  border-left: 3px double var(--lg-red);
+  font-style: italic;
+  color: var(--lg-ink-soft);
+}
+.v-ledger .lg-prose code {
+  padding: 1px 5px;
+  font-family: var(--lg-mono), ui-monospace, monospace;
+  font-size: 0.82em;
+  background: var(--lg-paper-deep);
+  border: 1px solid var(--lg-rule-strong);
+}
+.v-ledger .lg-prose pre {
+  overflow-x: auto;
+  padding: 16px 18px;
+  font-family: var(--lg-mono), ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 24px;
+  background: #f6f9f1;
+  border: 1px solid var(--lg-rule-strong);
+  border-left: 4px double var(--lg-red);
+}
+.v-ledger .lg-prose pre code {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: inherit;
+}
+.v-ledger .lg-prose hr {
+  border: 0;
+  border-top: 3px double var(--lg-ink);
+}
+.v-ledger .lg-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  border-top: 2px solid var(--lg-ink);
+}
+.v-ledger .lg-prose th,
+.v-ledger .lg-prose td {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--lg-rule-strong);
+  text-align: left;
+  vertical-align: top;
+}
+.v-ledger .lg-prose th {
+  font-family: var(--lg-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lg-red);
+}
+
+.v-ledger .lg-letter__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 40px;
+  list-style: none;
+}
+.v-ledger .lg-letter__tags li {
+  padding: 2px 10px;
+  font-family: var(--lg-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lg-red);
+  border: 2px double var(--lg-red);
+  border-radius: 3px;
+  transform: rotate(-1.5deg);
+}
+.v-ledger .lg-letter__sign {
+  margin-top: 40px;
+  font-family: var(--lg-hand), cursive;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--lg-ink);
+}
+
+.v-ledger .lg-letter__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 64px 0 32px;
+  border-top: 2px solid var(--lg-ink);
+}
+.v-ledger .lg-letter__nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 14px;
+  text-decoration: none;
+}
+.v-ledger .lg-letter__nav .lg-mono {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lg-red);
+}
+.v-ledger .lg-letter__nav strong {
+  font-size: 20px;
+  line-height: 1.25;
+}
+.v-ledger .lg-letter__nav a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--lg-red);
+  text-underline-offset: 4px;
+}
+.v-ledger .lg-letter__next {
+  grid-column: 2;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .v-ledger .lg-prose {
+    font-size: 17px;
+  }
+  .v-ledger .lg-blog__lede {
+    font-size: 18px;
+  }
+  .v-ledger .lg-letter__nav {
+    grid-template-columns: 1fr;
+  }
+  .v-ledger .lg-letter__next {
+    grid-column: auto;
+  }
+}

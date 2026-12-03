@@ -2,15 +2,17 @@ import { ImageResponse } from "next/og";
 import { getAllSlugs, getPost } from "@/lib/posts";
 
 // Social preview for each blog post: the post title on the site's dark card.
-export const alt = "Blog post by Bishal Rajbahak";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// A route handler rather than opengraph-image.tsx so the URL is stable
+// (/blogs/<slug>/og.png): every edition's copy of a post points at it.
+const size = { width: 1200, height: 630 };
+
+export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }
 
-export default async function PostImage({ params }: { params: Promise<{ slug: string }> }) {
+export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPost(slug);
   const title = post?.title ?? "Writing";

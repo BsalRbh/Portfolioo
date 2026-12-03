@@ -1,0 +1,303 @@
+/* Tempo Dash edition — blog pages (index + post). Builds on tempo.css. */
+
+.v-tempo .td-brand {
+  text-decoration: none;
+}
+.tb-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.tb-head {
+  padding: 28px 0 8px;
+}
+.tb-kicker {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.tb-head .td-title {
+  margin-top: 10px;
+}
+.tb-title {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* ── Index: a route board ── */
+.tb-board {
+  margin-top: 36px;
+  list-style: none;
+  border-top: 2px dashed var(--yellow);
+}
+.tb-board li {
+  border-bottom: 1px solid var(--line);
+}
+.tb-stop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  padding: 22px 0;
+  text-decoration: none;
+}
+.tb-stop__no {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--yellow);
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--yellow);
+}
+.tb-stop__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tb-stop__title {
+  font-family: var(--td-sign), serif;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.tb-stop:hover .tb-stop__title {
+  color: var(--yellow);
+}
+.tb-stop__excerpt {
+  color: var(--muted);
+  font-size: 16px;
+}
+.tb-stop__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tb-home {
+  margin-top: 32px;
+}
+
+/* ── Post ── */
+.tb-ticket {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 8px 18px 9px;
+  background: var(--cream);
+  color: var(--asphalt);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 3px;
+  /* punched edge */
+  -webkit-mask: radial-gradient(circle 5px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 5px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 5px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 5px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.tb-ticket__route {
+  color: var(--red);
+}
+.tb-ticket__no {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.tb-article .tb-head {
+  padding-bottom: 28px;
+  border-bottom: 2px dashed var(--yellow);
+}
+
+.tb-prose {
+  margin-top: 32px;
+  font-size: 18px;
+  line-height: 1.75;
+}
+.tb-prose > * + * {
+  margin-top: 1.1em;
+}
+.tb-prose h2,
+.tb-prose h3,
+.tb-prose h4 {
+  font-family: var(--td-sign), serif;
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.tb-prose h2 {
+  margin-top: 1.9em;
+  font-size: 28px;
+  color: var(--yellow);
+}
+.tb-prose h3 {
+  margin-top: 1.6em;
+  font-size: 22px;
+}
+.tb-prose h4 {
+  margin-top: 1.4em;
+  font-size: 19px;
+}
+.tb-prose h2 + *,
+.tb-prose h3 + *,
+.tb-prose h4 + * {
+  margin-top: 0.5em;
+}
+.tb-prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.tb-prose a:hover {
+  color: var(--yellow);
+}
+.tb-prose strong {
+  font-weight: 700;
+}
+.tb-prose ul,
+.tb-prose ol {
+  padding-left: 1.3em;
+}
+.tb-prose ul {
+  list-style: disc;
+}
+.tb-prose ol {
+  list-style: decimal;
+}
+.tb-prose li + li {
+  margin-top: 0.35em;
+}
+.tb-prose li::marker {
+  color: var(--yellow);
+}
+.tb-prose blockquote {
+  padding: 4px 0 4px 18px;
+  border-left: 4px solid var(--green-2);
+  color: var(--muted);
+  font-style: italic;
+}
+.tb-prose code {
+  padding: 1px 6px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.84em;
+  background: var(--asphalt-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.tb-prose pre {
+  overflow-x: auto;
+  padding: 16px 18px;
+  background: #19181b;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--yellow);
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.tb-prose pre code {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: inherit;
+}
+.tb-prose hr {
+  border: 0;
+  border-top: 2px dashed var(--line);
+}
+.tb-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.tb-prose th,
+.tb-prose td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.tb-prose th {
+  color: var(--yellow);
+}
+
+.tb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 36px;
+  list-style: none;
+}
+.tb-tags li {
+  padding: 2px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--asphalt);
+  background: var(--yellow);
+  border-radius: 999px;
+}
+
+.tb-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.tb-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: var(--asphalt-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: var(--td-sign), serif;
+  font-size: 19px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.tb-nav__link:hover {
+  border-color: var(--yellow);
+}
+.tb-nav__link--next {
+  grid-column: 2;
+  text-align: right;
+}
+.tb-nav__dir {
+  font-family: var(--td-body), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.v-tempo .td-top .td-skip {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .v-tempo .td-brand span {
+    display: none;
+  }
+  .tb-stop {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .tb-stop__meta {
+    grid-column: 2;
+    flex-direction: row;
+    gap: 12px;
+  }
+  .tb-prose {
+    font-size: 17px;
+  }
+  .tb-nav {
+    grid-template-columns: 1fr;
+  }
+  .tb-nav__link--next {
+    grid-column: auto;
+  }
+}

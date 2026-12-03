@@ -1,41 +1,24 @@
 import Link from "next/link";
-import { Mukta, Yatra_One } from "next/font/google";
+import { sign, body } from "./fonts";
 import { EditionSwitcher } from "@/components/site/EditionSwitcher";
+import { FooterContact } from "@/components/site/FooterContact";
 import { InboxNote } from "@/components/site/InboxNote";
 import { getAllPostsMeta } from "@/lib/posts";
+import { blogIndexHref, editionNav, postHref } from "@/lib/blog";
 import { EDUCATION, EXPERIENCE, PRINCIPLES, PROFILE, SERVICES, WORK } from "@/lib/content";
 import { Himalaya, Pagoda, Pigeon } from "./art";
 import { FrontDoor, HonkLink, KathmanduTime, Kite, Overhead, PrayerWheels } from "./interactive";
 import { ButterLamps, Monkey, Stupa } from "./swayambhu";
 import { FloorIndicator, ScrollFx } from "./scroll";
 import "./kathmandu.css";
+import "./blog.css";
 
 // Kathmandu edition — the default at "/".
 // The page is a Newar house seen from the street: morning sky and a pagoda at
 // the top, overhead wires, then floor after floor of bare brick and carved sal
 // wood, each labelled with a painted street sign. Contact is the front door.
 
-const sign = Yatra_One({
-  subsets: ["latin", "devanagari"],
-  weight: "400",
-  variable: "--k-sign",
-  display: "swap",
-});
-
-const body = Mukta({
-  subsets: ["latin", "devanagari"],
-  weight: ["300", "400", "600", "700"],
-  variable: "--k-body",
-  display: "swap",
-});
-
-const NAV = [
-  { href: "#work", label: "Work" },
-  { href: "#story", label: "Story" },
-  { href: "#experience", label: "Experience" },
-  { href: "#writing", label: "Writing" },
-  { href: "#contact", label: "Contact" },
-];
+const NAV = editionNav("kathmandu", "");
 
 /** A painted street-sign plate: Nepali on top, English below (the h2). */
 function StreetSign({ id, ne, en }: { id: string; ne: string; en: string }) {
@@ -96,7 +79,7 @@ export default function KathmanduEdition() {
         <Stupa />
         <Kite />
 
-        <header className="k-top k-wrap">
+        <header className="k-top k-wrap" data-sticky-nav>
           <Link href="/" className="k-mark">
             Bishal Rajbahak
           </Link>
@@ -250,7 +233,7 @@ export default function KathmanduEdition() {
             <ul className="k-posts">
               {posts.map((p, i) => (
                 <li key={p.slug} data-reveal style={{ "--i": i } as React.CSSProperties}>
-                  <Link href={`/blogs/${p.slug}`} className="k-post">
+                  <Link href={postHref("kathmandu", p.slug)} className="k-post">
                     <span className="k-meta">
                       <time dateTime={p.date}>{p.dateDisplay}</time> · {p.reading}
                     </span>
@@ -260,6 +243,11 @@ export default function KathmanduEdition() {
                 </li>
               ))}
             </ul>
+            <p className="k-posts__all">
+              <Link href={blogIndexHref("kathmandu")} className="k-link">
+                All writing →
+              </Link>
+            </p>
           </Floor>
         )}
 
@@ -304,6 +292,7 @@ export default function KathmanduEdition() {
           <p>
             © {year} Bishal Rajbahak · {PROFILE.location} · {PROFILE.timezone}
           </p>
+          <FooterContact />
           <p>
             <Link href="/tools">Free tools</Link>
           </p>

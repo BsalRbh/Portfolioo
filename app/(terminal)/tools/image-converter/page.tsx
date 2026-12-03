@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ImageConverter } from "@/components/tools/ImageConverter";
+import { ContactFooter } from "@/components/sections/ContactFooter";
 
 const SITE_URL = "https://bishalrajbahak.com.np";
 const AUTHOR_NAME = "Bishal Rajbahak";
@@ -28,23 +29,26 @@ export const metadata: Metadata = {
 
 export default function ImageConverterPage() {
   return (
-    <main className="ic-page">
-      <header className="ic-head">
-        <div className="ic-meta">TOOL · BROWSER-ONLY · NOTHING UPLOADED</div>
-        <Link href="/" className="ic-back">
-          ← back
-        </Link>
-      </header>
-      <h1 className="ic-title">Image Converter</h1>
-      <p className="ic-lede">
-        Convert between JPEG, PNG and WebP — tune quality, batch. Files
-        never leave your browser.
-      </p>
-      <ImageConverter />
-      <footer className="ic-foot">
-        <span>bishal rajbahak · tools</span>
-        <span>runs entirely client-side</span>
-      </footer>
-    </main>
+    <>
+      <main className="ic-page">
+        <header className="ic-head">
+          <div className="ic-meta">TOOL · BROWSER-ONLY · NOTHING UPLOADED</div>
+          <Link href="/" className="ic-back">
+            ← back
+          </Link>
+        </header>
+        <h1 className="ic-title">Image Converter</h1>
+        <p className="ic-lede">
+          Convert between JPEG, PNG and WebP — tune quality, batch. Files
+          never leave your browser.
+        </p>
+        <ImageConverter />
+        <footer className="ic-foot">
+          <span>bishal rajbahak · tools</span>
+          <span>runs entirely client-side</span>
+        </footer>
+      </main>
+      <ContactFooter />
+    </>
   );
 }

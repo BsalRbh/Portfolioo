@@ -12,6 +12,11 @@ export const STYLES = [
     blurb: "Red brick, carved wood and temple roofs — the hometown edition.",
   },
   {
+    id: "chalk",
+    name: "Chalkboard",
+    blurb: "A live blackboard that writes itself — pick up the chalk. The teacher's edition.",
+  },
+  {
     id: "tempo",
     name: "Tempo Dash",
     blurb: "Drive a safa tempo through Kathmandu traffic — the playable edition.",
@@ -36,7 +41,10 @@ export function isStyle(v: unknown): v is StyleId {
   return STYLES.some((s) => s.id === v);
 }
 
-/** Link that switches edition: middleware stores the choice and redirects. */
-export function styleHref(id: StyleId): string {
-  return `/?style=${id}`;
+/**
+ * Link that switches edition: middleware stores the choice and redirects back
+ * to `path` (the home page, or a canonical /blogs URL) in the new edition.
+ */
+export function styleHref(id: StyleId, path = "/"): string {
+  return `${path}?style=${id}`;
 }

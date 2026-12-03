@@ -136,6 +136,13 @@
     repeating-linear-gradient(180deg, transparent 0 9px, #b8d1b0 9px 10px),
     #edf3e6;
 }
+.edition-chip--chalk,
+.chooser__cover--chalk {
+  background:
+    linear-gradient(180deg, transparent 88%, #7a5230 88%),
+    radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, 0.08), transparent 55%),
+    #2c4a3b;
+}
 .edition-chip--terminal,
 .chooser__cover--terminal {
   background:
