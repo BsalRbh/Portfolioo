@@ -31,7 +31,7 @@
   color: var(--ck-chalk);
   font-family: var(--ck-hand), "Segoe Print", cursive;
   font-weight: 300;
-  font-size: 1.12rem;
+  font-size: calc(1.12rem * var(--fs, 1));
   line-height: 1.6;
   background:
     /* ghosts of yesterday's lessons, half rubbed out */
@@ -209,7 +209,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 .ck-board {
   position: relative;
   z-index: 1;
-  max-width: 1120px;
+  max-width: var(--wrap, 1120px);
   margin: 0 auto;
   padding: calc(var(--ck-frame) + 18px) clamp(22px, 5vw, 60px) 150px;
 }
@@ -258,7 +258,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 }
 .ck-top__title {
   font-family: var(--ck-sketch), cursive;
-  font-size: 1.35rem;
+  font-size: calc(1.35rem * var(--fs, 1));
   font-weight: 700;
   text-decoration: none;
 }
@@ -266,7 +266,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   margin-right: 6px;
   padding: 1px 8px;
   font-family: var(--ck-hand), cursive;
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--fs, 1));
   font-weight: 400;
   color: var(--ck-yellow);
   border: 1.5px solid currentColor;
@@ -311,19 +311,20 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 }
 .ck-hero__hello {
   margin-top: clamp(28px, 6vh, 60px);
-  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-size: calc(clamp(1.2rem, 2.2vw, 1.6rem) * var(--fs, 1));
   font-weight: 400;
   color: var(--ck-muted);
 }
 .ck-hero__name {
   margin-top: 4px;
   font-family: var(--ck-sketch), cursive;
-  font-size: clamp(3.4rem, 12vw, 9.5rem);
+  font-size: calc(clamp(3.4rem, 12vw, 9.5rem) * var(--fs, 1));
   line-height: 0.95;
   letter-spacing: -0.01em;
+  width: fit-content;
 }
 .ck-hero__underline {
-  width: min(640px, 82%);
+  width: 92%;
   height: 20px;
   margin-top: 6px;
 }
@@ -337,7 +338,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   align-items: center;
   gap: 0.15em 0.5em;
   margin-top: clamp(24px, 5vh, 44px);
-  font-size: clamp(1.4rem, 3.4vw, 2.5rem);
+  font-size: calc(clamp(1.4rem, 3.4vw, 2.5rem) * var(--fs, 1));
   font-weight: 700;
   line-height: 1.3;
 }
@@ -356,11 +357,11 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   height: 164%;
 }
 .ck-hero__body {
-  max-width: 640px;
+  max-width: calc(640px * var(--fs, 1));
   margin-top: clamp(28px, 5vh, 48px);
 }
 .ck-lede {
-  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-size: calc(clamp(1.15rem, 1.8vw, 1.35rem) * var(--fs, 1));
   color: var(--ck-chalk);
 }
 .ck-actions {
@@ -373,7 +374,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 .ck-btn {
   display: inline-block;
   padding: 10px 26px;
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--fs, 1));
   font-weight: 700;
   text-decoration: none;
   border: 2.5px solid var(--ck-chalk);
@@ -402,7 +403,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   bottom: calc(var(--ck-frame) + 70px);
   pointer-events: none;
   max-width: 260px;
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--fs, 1));
   font-weight: 400;
   line-height: 1.3;
   color: var(--ck-pink);
@@ -437,7 +438,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 }
 .ck-lesson h2 {
   font-family: var(--ck-sketch), cursive;
-  font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+  font-size: calc(clamp(2.5rem, 6.4vw, 4.6rem) * var(--fs, 1));
   line-height: 1;
 }
 .ck-lesson__underline {
@@ -448,7 +449,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 .ck-subhead {
   margin: 64px 0 22px;
   font-family: var(--ck-sketch), cursive;
-  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  font-size: calc(clamp(1.8rem, 3.6vw, 2.5rem) * var(--fs, 1));
 }
 
 /* Lesson 1 — numbered points */
@@ -464,13 +465,13 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 }
 .ck-points__n {
   font-family: var(--ck-sketch), cursive;
-  font-size: 2.8rem;
+  font-size: calc(2.8rem * var(--fs, 1));
   line-height: 1;
   color: var(--ck-yellow);
 }
 .ck-points h3 {
   margin-bottom: 6px;
-  font-size: 1.35rem;
+  font-size: calc(1.35rem * var(--fs, 1));
   line-height: 1.25;
 }
 .ck-points p {
@@ -520,7 +521,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 .ck-example h3 {
   margin-top: 8px;
   font-family: var(--ck-sketch), cursive;
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-size: calc(clamp(1.7rem, 3vw, 2.2rem) * var(--fs, 1));
   line-height: 1.1;
 }
 .ck-example__context {
@@ -542,7 +543,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 .ck-diagram__node {
   padding: 2px 12px;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--fs, 1));
   color: var(--ck-blue);
   border: 1.5px solid rgba(159, 208, 232, 0.75);
   border-radius: var(--ck-rough);
@@ -556,8 +557,8 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 
 /* Lesson 3 — the number line */
 .ck-story {
-  max-width: 680px;
-  font-size: 1.22rem;
+  max-width: calc(680px * var(--fs, 1));
+  font-size: calc(1.22rem * var(--fs, 1));
 }
 .ck-numline {
   position: relative;
@@ -606,7 +607,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 }
 .ck-numline strong {
   font-family: var(--ck-sketch), cursive;
-  font-size: 1.7rem;
+  font-size: calc(1.7rem * var(--fs, 1));
   color: var(--ck-yellow);
 }
 .ck-numline__now strong {
@@ -616,7 +617,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   font-weight: 700;
 }
 .ck-numline__note {
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--fs, 1));
   font-style: italic;
   color: var(--ck-muted);
 }
@@ -625,7 +626,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 }
 
 .ck-rules {
-  max-width: 760px;
+  max-width: calc(760px * var(--fs, 1));
   margin: 70px auto 0;
   padding: clamp(24px, 4vw, 40px);
   border: 2px solid rgba(236, 233, 221, 0.55);
@@ -634,7 +635,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 }
 .ck-rules__title {
   font-family: var(--ck-sketch), cursive;
-  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-size: calc(clamp(2rem, 4vw, 2.8rem) * var(--fs, 1));
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -673,7 +674,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   color: var(--ck-muted);
 }
 .ck-register h3 {
-  font-size: 1.3rem;
+  font-size: calc(1.3rem * var(--fs, 1));
   line-height: 1.3;
 }
 .ck-register__org {
@@ -682,13 +683,13 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   color: var(--ck-muted);
 }
 .ck-register--compact h3 {
-  font-size: 1.15rem;
+  font-size: calc(1.15rem * var(--fs, 1));
 }
 .ck-present {
   display: inline-block;
   margin-left: 12px;
   padding: 0 10px;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--fs, 1));
   color: var(--ck-pink);
   border: 1.5px solid currentColor;
   border-radius: var(--ck-rough);
@@ -707,12 +708,12 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 }
 .ck-homework__q {
   font-family: var(--ck-sketch), cursive;
-  font-size: 1.6rem;
+  font-size: calc(1.6rem * var(--fs, 1));
   color: var(--ck-yellow);
 }
 .ck-homework__body strong {
   display: block;
-  font-size: 1.3rem;
+  font-size: calc(1.3rem * var(--fs, 1));
   line-height: 1.3;
   transition: translate 200ms ease;
 }
@@ -722,7 +723,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   color: var(--ck-muted);
 }
 .ck-homework__meta {
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--fs, 1));
   color: var(--ck-muted);
   white-space: nowrap;
 }
@@ -738,10 +739,10 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 
 /* Pop quiz */
 .ck-quiz {
-  max-width: 760px;
+  max-width: calc(760px * var(--fs, 1));
 }
 .ck-quiz__q {
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-size: calc(clamp(1.3rem, 2.4vw, 1.7rem) * var(--fs, 1));
   font-weight: 400;
 }
 .ck-quiz__opts {
@@ -754,7 +755,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   min-height: 48px;
   padding: 6px 4px;
   font: inherit;
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * var(--fs, 1));
   color: inherit;
   text-align: left;
   background: none;
@@ -800,22 +801,22 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 .ck-quiz__result {
   min-height: 1.6em;
   margin-top: 14px;
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--fs, 1));
   font-weight: 400;
   color: var(--ck-yellow);
 }
 
 /* Office hours (contact) */
 .ck-office__lede {
-  max-width: 600px;
-  font-size: 1.3rem;
+  max-width: calc(600px * var(--fs, 1));
+  font-size: calc(1.3rem * var(--fs, 1));
 }
 .ck-office__email {
   margin-top: 30px;
   width: fit-content;
   max-width: 100%;
   font-family: var(--ck-sketch), cursive;
-  font-size: clamp(1.7rem, 6vw, 4.4rem);
+  font-size: calc(clamp(1.7rem, 6vw, 4.4rem) * var(--fs, 1));
   font-weight: 700;
   line-height: 1.1;
   overflow-wrap: anywhere;
@@ -832,7 +833,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   margin-top: 4px;
 }
 .ck-inbox-note {
-  max-width: 560px;
+  max-width: calc(560px * var(--fs, 1));
   margin-top: 28px;
   color: var(--ck-muted);
 }
@@ -861,12 +862,12 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 .ck-footer__dismissed {
   margin: 0 auto;
   font-family: var(--ck-sketch), cursive;
-  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-size: calc(clamp(2.4rem, 7vw, 5rem) * var(--fs, 1));
   font-weight: 700;
 }
 .ck-footer__sign {
   margin-top: 4px;
-  font-size: 1.5rem;
+  font-size: calc(1.5rem * var(--fs, 1));
   font-weight: 400;
   color: var(--ck-pink);
   rotate: -3deg;
@@ -877,7 +878,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   justify-content: center;
   gap: 24px;
   margin-top: 40px;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--fs, 1));
   color: var(--ck-muted);
 }
 
@@ -973,7 +974,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
   height: 30px;
   display: grid;
   place-items: center;
-  font-size: 16px !important;
+  font-size: calc(16px !important * var(--fs, 1));
   line-height: 1;
   color: var(--ck-chalk);
   background: rgba(0, 0, 0, 0.22);
@@ -1045,7 +1046,7 @@ p[data-w]:not([data-w="fade"]):not([data-w="draw"]) {
 @media (max-width: 640px) {
   .v-chalk {
     --ck-frame: 7px;
-    font-size: 1.05rem;
+    font-size: calc(1.05rem * var(--fs, 1));
   }
   .ck-tray {
     bottom: calc(var(--ck-frame) + 66px);

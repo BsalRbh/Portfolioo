@@ -32,7 +32,7 @@
   border: 1px solid var(--_line);
   border-radius: var(--_radius);
   box-shadow: 0 6px 24px -8px rgba(0, 0, 0, 0.35);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   user-select: none;
 }
 .edition-switch summary::-webkit-details-marker {
@@ -40,7 +40,7 @@
 }
 .edition-switch summary::after {
   content: "▴";
-  font-size: 10px;
+  font-size: calc(10px * var(--fs, 1));
   color: var(--_muted);
   transition: transform 160ms ease;
 }
@@ -86,12 +86,12 @@
 }
 .edition-switch strong {
   display: block;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
 }
 .edition-switch small {
   display: block;
   margin-top: 2px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs, 1));
   line-height: 1.4;
   color: var(--_muted);
 }

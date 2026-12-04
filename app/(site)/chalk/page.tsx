@@ -74,8 +74,9 @@ export default function ChalkPage() {
             </p>
             <h1 id="ck-title" className="ck-hero__name">
               <span data-w {...d(1100)}>Bishal</span> <span data-w {...d(1900)}>Rajbahak</span>
+              {/* Inside the h1 so it spans the name, on one line or two. */}
+              <Doodle kind="underline2" className="ck-hero__underline" delay={2900} />
             </h1>
-            <Doodle kind="underline2" className="ck-hero__underline" delay={2900} />
 
             <p className="ck-eq" aria-label="Teacher plus accountant plus curiosity equals full-stack developer.">
               <span data-w {...d(3300)} aria-hidden>
