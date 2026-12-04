@@ -4,7 +4,7 @@
   text-decoration: none;
 }
 .tb-main {
-  max-width: 760px;
+  max-width: calc(760px * var(--fs, 1));
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -12,7 +12,7 @@
   padding: 28px 0 8px;
 }
 .tb-kicker {
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -22,7 +22,7 @@
   margin-top: 10px;
 }
 .tb-title {
-  font-size: clamp(32px, 5vw, 52px);
+  font-size: calc(clamp(32px, 5vw, 52px) * var(--fs, 1));
   line-height: 1.08;
   text-wrap: balance;
 }
@@ -61,7 +61,7 @@
 }
 .tb-stop__title {
   font-family: var(--td-sign), serif;
-  font-size: 24px;
+  font-size: calc(24px * var(--fs, 1));
   line-height: 1.2;
 }
 .tb-stop:hover .tb-stop__title {
@@ -69,14 +69,14 @@
 }
 .tb-stop__excerpt {
   color: var(--muted);
-  font-size: 16px;
+  font-size: calc(16px * var(--fs, 1));
 }
 .tb-stop__meta {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   color: var(--muted);
   white-space: nowrap;
 }
@@ -92,7 +92,7 @@
   padding: 8px 18px 9px;
   background: var(--cream);
   color: var(--asphalt);
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   font-weight: 600;
   border-radius: 3px;
   /* punched edge */
@@ -115,7 +115,7 @@
 
 .tb-prose {
   margin-top: 32px;
-  font-size: 18px;
+  font-size: calc(18px * var(--fs, 1));
   line-height: 1.75;
 }
 .tb-prose > * + * {
@@ -131,16 +131,16 @@
 }
 .tb-prose h2 {
   margin-top: 1.9em;
-  font-size: 28px;
+  font-size: calc(28px * var(--fs, 1));
   color: var(--yellow);
 }
 .tb-prose h3 {
   margin-top: 1.6em;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs, 1));
 }
 .tb-prose h4 {
   margin-top: 1.4em;
-  font-size: 19px;
+  font-size: calc(19px * var(--fs, 1));
 }
 .tb-prose h2 + *,
 .tb-prose h3 + *,
@@ -196,7 +196,7 @@
   border: 1px solid var(--line);
   border-left: 4px solid var(--yellow);
   border-radius: 3px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   line-height: 1.6;
 }
 .tb-prose pre code {
@@ -212,7 +212,7 @@
 .tb-prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 16px;
+  font-size: calc(16px * var(--fs, 1));
 }
 .tb-prose th,
 .tb-prose td {
@@ -234,7 +234,7 @@
 }
 .tb-tags li {
   padding: 2px 12px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   font-weight: 600;
   color: var(--asphalt);
   background: var(--yellow);
@@ -256,7 +256,7 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   font-family: var(--td-sign), serif;
-  font-size: 19px;
+  font-size: calc(19px * var(--fs, 1));
   line-height: 1.25;
   text-decoration: none;
 }
@@ -269,7 +269,7 @@
 }
 .tb-nav__dir {
   font-family: var(--td-body), sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -292,7 +292,7 @@
     gap: 12px;
   }
   .tb-prose {
-    font-size: 17px;
+    font-size: calc(17px * var(--fs, 1));
   }
   .tb-nav {
     grid-template-columns: 1fr;

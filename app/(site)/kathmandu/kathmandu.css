@@ -30,7 +30,7 @@
   background: var(--brick);
   color: var(--plaster-ink);
   font-family: var(--k-body), system-ui, sans-serif;
-  font-size: 18px;
+  font-size: calc(18px * var(--fs, 1));
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -63,7 +63,7 @@ html:has(.v-kathmandu) {
 
 .k-wrap {
   width: 100%;
-  max-width: 1160px;
+  max-width: max(1160px, var(--wrap, 0px));
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -107,7 +107,7 @@ html:has(.v-kathmandu) {
 }
 .k-mark {
   font-family: var(--k-sign), serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs, 1));
   text-decoration: none;
 }
 .k-top ul {
@@ -115,7 +115,7 @@ html:has(.v-kathmandu) {
   gap: 26px;
   list-style: none;
   font-weight: 600;
-  font-size: 16px;
+  font-size: calc(16px * var(--fs, 1));
 }
 .k-top a {
   text-decoration: none;
@@ -155,18 +155,18 @@ html:has(.v-kathmandu) {
 }
 .k-plate span:first-child {
   color: var(--sign-red);
-  font-size: 22px;
+  font-size: calc(22px * var(--fs, 1));
 }
 .k-plate span:last-child {
   color: var(--sign-blue);
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
 }
 
 .k-hero__title {
   margin-top: 28px;
   font-family: var(--k-sign), serif;
   font-weight: 400;
-  font-size: clamp(54px, 8.4vw, 118px);
+  font-size: calc(clamp(54px, 8.4vw, 118px) * var(--fs, 1));
   line-height: 0.92;
   letter-spacing: -0.01em;
   color: var(--sal);
@@ -174,13 +174,13 @@ html:has(.v-kathmandu) {
 .k-hero__ne {
   margin-top: 10px;
   font-family: var(--k-sign), serif;
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: calc(clamp(24px, 3vw, 34px) * var(--fs, 1));
   color: var(--sign-red);
 }
 .k-hero__lede {
   margin-top: 22px;
   max-width: 34em;
-  font-size: 19px;
+  font-size: calc(19px * var(--fs, 1));
   line-height: 1.6;
   color: #3a2a20;
 }
@@ -214,7 +214,7 @@ html:has(.v-kathmandu) {
 }
 .k-status {
   margin-top: 22px;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
   color: #4a3a2e;
 }
 .k-status::before {
@@ -361,22 +361,22 @@ html:has(.v-kathmandu) {
 }
 .k-sign__ne {
   color: var(--sign-red);
-  font-size: 22px;
+  font-size: calc(22px * var(--fs, 1));
 }
 .k-sign__en {
   margin-top: 2px;
   color: var(--sign-blue);
-  font-size: clamp(30px, 4vw, 44px);
+  font-size: calc(clamp(30px, 4vw, 44px) * var(--fs, 1));
   font-weight: 400;
 }
 
 .v-kathmandu h3 {
-  font-size: 21px;
+  font-size: calc(21px * var(--fs, 1));
   font-weight: 700;
   line-height: 1.3;
 }
 .k-meta {
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
   color: #6a5444;
 }
 
@@ -401,7 +401,7 @@ html:has(.v-kathmandu) {
 }
 .k-sanjhyal p {
   margin-top: 8px;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs, 1));
   color: #4a3a2e;
 }
 
@@ -452,16 +452,16 @@ html:has(.v-kathmandu) {
 }
 .k-window__body h3 {
   margin-top: 4px;
-  font-size: 24px;
+  font-size: calc(24px * var(--fs, 1));
 }
 .k-window__body > p:not(.k-meta):not(.k-tags) {
   margin-top: 8px;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs, 1));
   color: #4a3a2e;
 }
 .k-tags {
   margin-top: 14px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   font-weight: 600;
   color: var(--sign-red);
 }
@@ -486,7 +486,7 @@ html:has(.v-kathmandu) {
 }
 .k-story__lead {
   font-family: var(--k-sign), serif;
-  font-size: clamp(24px, 2.6vw, 30px);
+  font-size: calc(clamp(24px, 2.6vw, 30px) * var(--fs, 1));
   line-height: 1.3;
   color: var(--sal) !important;
 }
@@ -507,7 +507,7 @@ html:has(.v-kathmandu) {
   margin-top: 12px;
   padding-left: 1.2em;
   list-style: decimal;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs, 1));
 }
 .k-principles li + li {
   margin-top: 12px;
@@ -541,13 +541,13 @@ html:has(.v-kathmandu) {
 }
 .k-record__year {
   font-family: var(--k-sign), serif;
-  font-size: 18px;
+  font-size: calc(18px * var(--fs, 1));
   color: var(--sign-red);
   white-space: nowrap;
 }
 .k-record p:not(.k-meta):not(.k-record__year) {
   margin-top: 6px;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs, 1));
   color: #4a3a2e;
   max-width: 62ch;
 }
@@ -557,7 +557,7 @@ html:has(.v-kathmandu) {
   background: var(--sign-red);
   color: var(--sign);
   border-radius: 2px;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   font-weight: 600;
   vertical-align: 3px;
 }
@@ -573,7 +573,7 @@ html:has(.v-kathmandu) {
   grid-template-columns: 9rem minmax(0, 1fr);
   gap: 24px;
   padding: 8px 0;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs, 1));
 }
 .k-education .k-record__year {
   color: var(--gilt);
@@ -629,7 +629,7 @@ html:has(.v-kathmandu) {
 }
 .k-post__title {
   font-family: var(--k-sign), serif;
-  font-size: 23px;
+  font-size: calc(23px * var(--fs, 1));
   line-height: 1.2;
   color: var(--sal);
 }
@@ -637,7 +637,7 @@ html:has(.v-kathmandu) {
   color: var(--sign-red);
 }
 .k-post__excerpt {
-  font-size: 16px;
+  font-size: calc(16px * var(--fs, 1));
   color: #4a3a2e;
 }
 
@@ -646,7 +646,7 @@ html:has(.v-kathmandu) {
   padding-bottom: 0;
 }
 .k-door {
-  max-width: 760px;
+  max-width: calc(760px * var(--fs, 1));
   margin: 0 auto;
 }
 .k-door__toran {
@@ -683,13 +683,13 @@ html:has(.v-kathmandu) {
   background: radial-gradient(ellipse at 50% 30%, #fbe6b8, #f0cf8e 60%, #d9a95e 100%);
 }
 .k-door__inside > p {
-  font-size: 19px;
+  font-size: calc(19px * var(--fs, 1));
 }
 .k-door__email {
   display: inline-block;
   margin-top: 16px;
   font-family: var(--k-sign), serif;
-  font-size: clamp(24px, 4vw, 38px);
+  font-size: calc(clamp(24px, 4vw, 38px) * var(--fs, 1));
   text-decoration: none;
   border-bottom: 3px solid var(--sal);
   overflow-wrap: anywhere;
@@ -701,7 +701,7 @@ html:has(.v-kathmandu) {
 .k-door__note {
   margin: 18px auto 0;
   max-width: 30em;
-  font-size: 16px;
+  font-size: calc(16px * var(--fs, 1));
   font-style: italic;
   color: #5a4232;
 }
@@ -737,7 +737,7 @@ html:has(.v-kathmandu) {
     repeating-linear-gradient(180deg, transparent 0 58px, rgba(0, 0, 0, 0.25) 58px 60px),
     var(--stone);
   color: #ece6dc;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
 }
 .k-street .k-wrap {
   display: flex;
@@ -790,7 +790,7 @@ html:has(.v-kathmandu) {
 }
 @media (max-width: 640px) {
   .v-kathmandu {
-    font-size: 17px;
+    font-size: calc(17px * var(--fs, 1));
   }
   .k-wrap {
     padding: 0 16px;
@@ -895,7 +895,7 @@ html:has(.v-kathmandu) {
 }
 .k-wheels__mantra {
   font-family: var(--k-sign), serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs, 1));
   color: var(--gilt);
 }
 .k-wheels__rack {
@@ -904,7 +904,7 @@ html:has(.v-kathmandu) {
   gap: clamp(6px, 1.4vw, 16px);
   margin: 16px auto 0;
   padding: 0 12px 10px;
-  max-width: 760px;
+  max-width: calc(760px * var(--fs, 1));
   /* wooden rail the wheels hang in */
   background:
     linear-gradient(var(--sal), var(--sal)) 0 0 / 100% 8px no-repeat,
@@ -957,7 +957,7 @@ html:has(.v-kathmandu) {
 }
 .k-wheels__count {
   margin-top: 14px;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
   color: #cfc6b8;
 }
 
@@ -1174,7 +1174,7 @@ html:has(.v-kathmandu) {
   border: 2px solid var(--sal);
   border-radius: 12px 12px 12px 2px;
   font-family: var(--k-sign), serif;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -1490,7 +1490,7 @@ html:has(.v-kathmandu) {
 }
 .k-lamps__count {
   margin-top: 14px;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
   color: #cfc6b8;
 }
 
@@ -1695,18 +1695,18 @@ html:has(.v-kathmandu) {
 }
 .k-floorplate__n {
   font-family: var(--k-sign), serif;
-  font-size: 30px;
+  font-size: calc(30px * var(--fs, 1));
   line-height: 1.1;
   color: var(--gilt);
 }
 .k-floorplate__label {
   font-family: var(--k-sign), serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   color: #cdbfa8;
 }
 .k-floorplate__en {
   margin-top: 6px;
-  font-size: 10px;
+  font-size: calc(10px * var(--fs, 1));
   line-height: 1.2;
   color: #cdbfa8;
 }
@@ -1796,7 +1796,7 @@ html:has(.v-kathmandu) {
 @media (max-width: 640px) {
   .k-top[data-scrolled] .k-mark {
     visibility: visible;
-    font-size: 18px;
+    font-size: calc(18px * var(--fs, 1));
   }
 }
 @media (prefers-reduced-motion: reduce) {

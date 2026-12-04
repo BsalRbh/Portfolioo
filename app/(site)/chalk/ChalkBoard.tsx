@@ -241,7 +241,12 @@ export function ChalkBoard() {
         // Strokes don't scale with the stretched doodle (non-scaling-stroke), so
         // their dashes are in screen pixels: measure each path on screen, then
         // dash it by that length so it draws in as one continuous line.
-        el.querySelectorAll("path").forEach((path) => {
+        const paths = el.querySelectorAll("path");
+        paths.forEach((path) => {
+          // No transition while --len lands: otherwise the old 9999 offset
+          // lingers through the delay against the new len-sized dash pattern,
+          // and 9999 mod 2·len shows a random chunk of the stroke early.
+          path.style.transition = "none";
           const m = path.getScreenCTM();
           if (!m) return;
           const total = path.getTotalLength();
@@ -254,8 +259,9 @@ export function ChalkBoard() {
           }
           path.style.setProperty("--len", `${Math.ceil(len) + 2}`);
         });
-        // Commit the hidden state before starting the transition.
-        void (el as SVGElement).getBoundingClientRect();
+        // Commit the hidden state (offset = len) before starting the transition.
+        paths.forEach((path) => void getComputedStyle(path).strokeDashoffset);
+        paths.forEach((path) => (path.style.transition = ""));
         // Once drawn, drop the dashes so a resize can't leave gaps.
         window.setTimeout(() => el.classList.add("is-drawn"), delay + dur + 100);
       }

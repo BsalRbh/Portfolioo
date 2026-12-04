@@ -21,19 +21,19 @@
   max-width: 18em;
   font-family: var(--k-sign), serif;
   font-weight: 400;
-  font-size: clamp(48px, 7vw, 92px);
+  font-size: calc(clamp(48px, 7vw, 92px) * var(--fs, 1));
   line-height: 0.95;
   color: var(--sal);
   text-wrap: balance;
 }
 .k-pagehead__title--post {
-  font-size: clamp(36px, 5.2vw, 64px);
+  font-size: calc(clamp(36px, 5.2vw, 64px) * var(--fs, 1));
   line-height: 1.05;
 }
 .k-pagehead__lede {
   margin-top: 18px;
   max-width: 38em;
-  font-size: 19px;
+  font-size: calc(19px * var(--fs, 1));
   color: #3d2a1f;
 }
 
@@ -56,7 +56,7 @@
 /* ── The post: a sheet of lokta paper pinned to the wall ── */
 .k-paper {
   position: relative;
-  max-width: 780px;
+  max-width: calc(780px * var(--fs, 1));
   margin: 56px auto 0;
   padding: 56px 64px 48px;
   background:
@@ -85,7 +85,7 @@
 }
 
 .k-prose {
-  font-size: 19px;
+  font-size: calc(19px * var(--fs, 1));
   line-height: 1.75;
   color: #2f2118;
 }
@@ -111,15 +111,15 @@
 }
 .k-prose h2 {
   margin-top: 1.9em;
-  font-size: 30px;
+  font-size: calc(30px * var(--fs, 1));
 }
 .k-prose h3 {
   margin-top: 1.6em;
-  font-size: 24px;
+  font-size: calc(24px * var(--fs, 1));
 }
 .k-prose h4 {
   margin-top: 1.4em;
-  font-size: 20px;
+  font-size: calc(20px * var(--fs, 1));
 }
 .k-prose h2 + *,
 .k-prose h3 + *,
@@ -174,7 +174,7 @@
   padding: 18px 20px;
   background: var(--sal);
   color: #f1e8d8;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
   line-height: 1.6;
   border-radius: 3px;
   border-bottom: 4px solid var(--gilt);
@@ -195,7 +195,7 @@
 .k-prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs, 1));
 }
 .k-prose th,
 .k-prose td {
@@ -220,7 +220,7 @@
 }
 .k-tags li {
   padding: 2px 12px 3px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   font-weight: 600;
   color: var(--sign-blue);
   background: var(--sign);
@@ -233,7 +233,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 26px;
-  max-width: 780px;
+  max-width: calc(780px * var(--fs, 1));
   margin: 56px auto 0;
 }
 .k-postnav .k-post {
@@ -255,17 +255,17 @@
     padding-bottom: 80px;
   }
   .k-pagehead__lede {
-    font-size: 17px;
+    font-size: calc(17px * var(--fs, 1));
   }
   .k-paper {
     margin-top: 40px;
     padding: 36px 20px 28px;
   }
   .k-prose {
-    font-size: 17px;
+    font-size: calc(17px * var(--fs, 1));
   }
   .k-prose h2 {
-    font-size: 25px;
+    font-size: calc(25px * var(--fs, 1));
   }
   .k-postnav {
     grid-template-columns: 1fr;

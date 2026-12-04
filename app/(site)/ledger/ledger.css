@@ -32,7 +32,7 @@
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
     repeating-linear-gradient(180deg, transparent 0 31px, var(--lg-rule) 31px 32px);
   font-family: var(--lg-cond), "Arial Narrow", sans-serif;
-  font-size: 18px;
+  font-size: calc(18px * var(--fs, 1));
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
@@ -81,7 +81,7 @@ html:has(.v-ledger) {
 /* ── The book: centred page with the red double margin line ── */
 .v-ledger .lg-book {
   position: relative;
-  max-width: 1120px;
+  max-width: var(--wrap, 1120px);
   margin: 0 auto;
   padding: 0 32px 0 112px;
 }
@@ -110,14 +110,14 @@ html:has(.v-ledger) {
 }
 .v-ledger .lg-masthead__title {
   font-weight: 700;
-  font-size: 20px;
+  font-size: calc(20px * var(--fs, 1));
   text-decoration: none;
   letter-spacing: 0.01em;
 }
 .v-ledger .lg-masthead__title .lg-mono {
   margin-right: 10px;
   padding: 2px 6px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs, 1));
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -130,7 +130,7 @@ html:has(.v-ledger) {
   flex-wrap: wrap;
   gap: 4px 22px;
   list-style: none;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs, 1));
 }
 .v-ledger .lg-masthead nav a {
   text-decoration: none;
@@ -146,13 +146,13 @@ html:has(.v-ledger) {
 /* ── Shared bits ── */
 .v-ledger .lg-folio {
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   font-weight: 500;
   color: var(--lg-red);
 }
 .v-ledger .lg-ref {
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   font-weight: 600;
   color: var(--lg-red);
   font-variant-numeric: tabular-nums;
@@ -167,14 +167,14 @@ html:has(.v-ledger) {
   margin-bottom: 28px;
 }
 .v-ledger h2 {
-  font-size: clamp(34px, 5vw, 52px);
+  font-size: calc(clamp(34px, 5vw, 52px) * var(--fs, 1));
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 .v-ledger .lg-subhead {
   margin: 56px 0 16px;
-  font-size: 24px;
+  font-size: calc(24px * var(--fs, 1));
   font-weight: 700;
 }
 
@@ -188,7 +188,7 @@ html:has(.v-ledger) {
 }
 .v-ledger .lg-hero h1 {
   margin-top: 14px;
-  font-size: clamp(52px, 8.4vw, 104px);
+  font-size: calc(clamp(52px, 8.4vw, 104px) * var(--fs, 1));
   line-height: 0.9;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -196,7 +196,7 @@ html:has(.v-ledger) {
 .v-ledger .lg-hero__pre {
   display: block;
   margin-bottom: 10px;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs, 1));
   font-weight: 400;
   font-style: italic;
   letter-spacing: 0;
@@ -205,7 +205,7 @@ html:has(.v-ledger) {
 .v-ledger .lg-lede {
   margin-top: 24px;
   max-width: 42ch;
-  font-size: 20px;
+  font-size: calc(20px * var(--fs, 1));
   color: var(--lg-ink-soft);
 }
 .v-ledger .lg-actions {
@@ -219,7 +219,7 @@ html:has(.v-ledger) {
   display: inline-block;
   padding: 12px 22px;
   font-weight: 700;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs, 1));
   text-decoration: none;
   color: var(--lg-paper);
   background: var(--lg-ink);
@@ -254,7 +254,7 @@ html:has(.v-ledger) {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
 }
 .v-ledger .lg-statement th,
 .v-ledger .lg-statement td {
@@ -300,7 +300,7 @@ html:has(.v-ledger) {
 }
 .v-ledger .lg-stamp__big {
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 40px;
+  font-size: calc(40px * var(--fs, 1));
   line-height: 1;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -308,7 +308,7 @@ html:has(.v-ledger) {
 }
 .v-ledger .lg-stamp__small {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -364,7 +364,7 @@ html:has(.v-ledger) {
 }
 .v-ledger .lg-schedule h3 {
   margin-top: 8px;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs, 1));
   font-weight: 700;
   line-height: 1.2;
 }
@@ -384,7 +384,7 @@ html:has(.v-ledger) {
   padding-bottom: 8px;
   border-bottom: 2px solid var(--lg-ink);
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs, 1));
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -405,7 +405,7 @@ html:has(.v-ledger) {
   border-right: 1.5px solid var(--lg-red);
 }
 .v-ledger .lg-items h3 {
-  font-size: 28px;
+  font-size: calc(28px * var(--fs, 1));
   line-height: 1.1;
   font-weight: 700;
 }
@@ -421,14 +421,14 @@ html:has(.v-ledger) {
 .v-ledger .lg-tags {
   margin-top: 12px;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   color: var(--lg-ink-soft);
 }
 .v-ledger .lg-items__year {
   padding-top: 6px;
   text-align: right;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -441,7 +441,7 @@ html:has(.v-ledger) {
   align-items: start;
 }
 .v-ledger .lg-story__text p {
-  font-size: 21px;
+  font-size: calc(21px * var(--fs, 1));
   line-height: 1.55;
 }
 .v-ledger .lg-story__text p + p {
@@ -458,14 +458,14 @@ html:has(.v-ledger) {
 .v-ledger .lg-taccount caption {
   padding-bottom: 10px;
   text-align: center;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs, 1));
   font-weight: 700;
 }
 .v-ledger .lg-taccount th {
   padding: 8px 14px;
   text-align: left;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   font-weight: 500;
   color: var(--lg-ink-soft);
   border-top: 3px solid var(--lg-ink);
@@ -496,7 +496,7 @@ html:has(.v-ledger) {
 .v-ledger .lg-taccount td span {
   display: block;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--fs, 1));
   color: var(--lg-ink-soft);
 }
 .v-ledger .lg-taccount tfoot td {
@@ -511,7 +511,7 @@ html:has(.v-ledger) {
   right: -8px;
   bottom: -46px;
   font-family: var(--lg-hand), cursive;
-  font-size: 34px;
+  font-size: calc(34px * var(--fs, 1));
   line-height: 1;
   color: var(--lg-red);
   transform: rotate(-6deg);
@@ -530,7 +530,7 @@ html:has(.v-ledger) {
 }
 .v-ledger .lg-policies .lg-ref {
   padding-top: 3px;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
 }
 .v-ledger .lg-policies div {
   color: var(--lg-ink-soft);
@@ -548,7 +548,7 @@ html:has(.v-ledger) {
   padding: 0 16px 8px 0;
   text-align: left;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs, 1));
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -579,14 +579,14 @@ html:has(.v-ledger) {
 .v-ledger .lg-journal__date,
 .v-ledger .lg-journal__folio {
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   font-variant-numeric: tabular-nums;
 }
 .v-ledger .lg-journal__folio {
   color: var(--lg-ink-soft);
 }
 .v-ledger .lg-journal strong {
-  font-size: 20px;
+  font-size: calc(20px * var(--fs, 1));
   font-weight: 700;
 }
 .v-ledger .lg-journal__org,
@@ -600,13 +600,13 @@ html:has(.v-ledger) {
 .v-ledger .lg-journal__desc {
   margin-top: 6px;
   max-width: 62ch;
-  font-size: 16.5px;
+  font-size: calc(16.5px * var(--fs, 1));
 }
 .v-ledger .lg-current {
   margin-left: 10px;
   padding: 1px 7px;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: calc(11px * var(--fs, 1));
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -618,7 +618,7 @@ html:has(.v-ledger) {
   padding-top: 14px;
   padding-bottom: 14px;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   font-weight: 600;
   border-top: 1px solid var(--lg-ink);
   border-bottom: 4px double var(--lg-ink);
@@ -634,7 +634,7 @@ html:has(.v-ledger) {
   padding-bottom: 14px;
 }
 .v-ledger .lg-journal--compact strong {
-  font-size: 18px;
+  font-size: calc(18px * var(--fs, 1));
 }
 
 /* ── Correspondence: writing ── */
@@ -653,7 +653,7 @@ html:has(.v-ledger) {
 .v-ledger .lg-posts__read {
   padding-top: 4px;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   color: var(--lg-ink-soft);
 }
 .v-ledger .lg-posts time {
@@ -667,7 +667,7 @@ html:has(.v-ledger) {
 }
 .v-ledger .lg-posts a strong {
   display: block;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs, 1));
   line-height: 1.2;
   font-weight: 700;
 }
@@ -696,7 +696,7 @@ html:has(.v-ledger) {
 .v-ledger .lg-invoice__head p:last-child {
   margin-top: 14px;
   max-width: 40ch;
-  font-size: 20px;
+  font-size: calc(20px * var(--fs, 1));
   color: var(--lg-ink-soft);
 }
 .v-ledger .lg-invoice__head h2 {
@@ -715,7 +715,7 @@ html:has(.v-ledger) {
 }
 .v-ledger .lg-invoice__terms dt {
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
   color: var(--lg-ink-soft);
   padding-top: 3px;
 }
@@ -728,7 +728,7 @@ html:has(.v-ledger) {
   max-width: 100%;
   overflow-wrap: anywhere;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: clamp(22px, 4.2vw, 44px);
+  font-size: calc(clamp(22px, 4.2vw, 44px) * var(--fs, 1));
   font-weight: 600;
   letter-spacing: -0.02em;
   text-decoration: underline;
@@ -762,7 +762,7 @@ html:has(.v-ledger) {
 }
 .v-ledger .lg-signature__ink {
   font-family: var(--lg-hand), cursive;
-  font-size: 48px;
+  font-size: calc(48px * var(--fs, 1));
   line-height: 0.9;
   color: var(--lg-ink);
   transform: rotate(-4deg) translateY(10px);
@@ -772,7 +772,7 @@ html:has(.v-ledger) {
   padding-top: 6px;
   text-align: center;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs, 1));
   color: var(--lg-ink-soft);
   border-top: 1px solid var(--lg-ink);
 }
@@ -785,7 +785,7 @@ html:has(.v-ledger) {
   gap: 8px 24px;
   margin-top: 88px;
   padding: 18px 0 88px;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
   color: var(--lg-ink-soft);
   border-top: 3px double var(--lg-ink);
 }
@@ -793,7 +793,7 @@ html:has(.v-ledger) {
   text-underline-offset: 4px;
 }
 .v-ledger .lg-footer .lg-mono {
-  font-size: 13px;
+  font-size: calc(13px * var(--fs, 1));
 }
 
 /* ───────────────────────── Responsive ───────────────────────── */
@@ -828,7 +828,7 @@ html:has(.v-ledger) {
 
 @media (max-width: 640px) {
   .v-ledger {
-    font-size: 17px;
+    font-size: calc(17px * var(--fs, 1));
   }
   .v-ledger .lg-book {
     padding: 0 16px 0 44px;
@@ -838,13 +838,13 @@ html:has(.v-ledger) {
   }
   .v-ledger .lg-masthead ul {
     gap: 4px 16px;
-    font-size: 16px;
+    font-size: calc(16px * var(--fs, 1));
   }
   .v-ledger .lg-hero {
     padding-top: 48px;
   }
   .v-ledger .lg-hero__pre {
-    font-size: 19px;
+    font-size: calc(19px * var(--fs, 1));
   }
   .v-ledger .lg-statement-card {
     padding: 16px 16px 72px;
@@ -854,7 +854,7 @@ html:has(.v-ledger) {
     padding: 6px 12px 8px;
   }
   .v-ledger .lg-stamp__big {
-    font-size: 32px;
+    font-size: calc(32px * var(--fs, 1));
   }
   .v-ledger .lg-statement th,
   .v-ledger .lg-statement td {
@@ -865,7 +865,7 @@ html:has(.v-ledger) {
   }
   .v-ledger .lg-statement th {
     padding-top: 12px;
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     border-bottom: 0;
   }
   .v-ledger .lg-statement td {
@@ -875,7 +875,7 @@ html:has(.v-ledger) {
     right: 12px;
   }
   .v-ledger .lg-stamp__big {
-    font-size: 32px;
+    font-size: calc(32px * var(--fs, 1));
   }
 
   .v-ledger .lg-colheads {
@@ -901,7 +901,7 @@ html:has(.v-ledger) {
     grid-area: body;
   }
   .v-ledger .lg-items h3 {
-    font-size: 24px;
+    font-size: calc(24px * var(--fs, 1));
   }
 
   .v-ledger .lg-taccount th,
@@ -909,7 +909,7 @@ html:has(.v-ledger) {
     padding: 10px 8px;
   }
   .v-ledger .lg-taccount td {
-    font-size: 15.5px;
+    font-size: calc(15.5px * var(--fs, 1));
   }
 
   .v-ledger .lg-policies li {
@@ -954,7 +954,7 @@ html:has(.v-ledger) {
   }
   .v-ledger .lg-journal__folio {
     margin-top: 8px;
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
   }
   .v-ledger .lg-journal tfoot tr {
     padding: 12px 0;
@@ -1013,7 +1013,7 @@ html:has(.v-ledger) {
 .v-ledger .lg-inbox-note {
   margin-top: 10px;
   max-width: 38em;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs, 1));
   font-style: italic;
   color: var(--lg-ink-soft);
 }
@@ -1124,7 +1124,7 @@ html:has(.v-ledger) {
 .v-ledger .lg-ink-stampopt {
   padding: 5px 10px;
   font-family: var(--lg-mono), ui-monospace, monospace;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs, 1));
   font-weight: 600;
   letter-spacing: 0.14em;
   text-align: left;

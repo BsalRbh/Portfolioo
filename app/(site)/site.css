@@ -8,6 +8,30 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Large screens: every edition stylesheet writes its font sizes as
+   calc(Npx * var(--fs, 1)) and its page container as var(--wrap, 1120px).
+   Past laptop widths the type steps up and the page widens; text-column
+   max-widths are multiplied by --fs too, so lines keep the same number of
+   characters instead of stretching. Below 1800px nothing changes. */
+@media (min-width: 1800px) {
+  :root {
+    --fs: 1.12;
+    --wrap: 1400px;
+  }
+}
+@media (min-width: 2200px) {
+  :root {
+    --fs: 1.25;
+    --wrap: 1640px;
+  }
+}
+@media (min-width: 2800px) {
+  :root {
+    --fs: 1.4;
+    --wrap: 1900px;
+  }
+}
 /* No edition may scroll sideways. Decorative motion (a pigeon flying off
    the right edge, a stamp scaling in) would otherwise widen the page, and on
    phones that stretches the layout viewport and drags fixed UI with it.
@@ -48,13 +72,13 @@ body {
   box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.7);
 }
 .chooser__kicker {
-  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 500 calc(12px * var(--fs, 1))/1 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.08em;
   color: #7a7166;
 }
 .chooser__title {
   margin-top: 14px;
-  font-size: clamp(32px, 5.5vw, 56px);
+  font-size: calc(clamp(32px, 5.5vw, 56px) * var(--fs, 1));
   line-height: 1.02;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -62,7 +86,7 @@ body {
 .chooser__lede {
   margin-top: 14px;
   max-width: 54ch;
-  font-size: 18px;
+  font-size: calc(18px * var(--fs, 1));
   line-height: 1.5;
   color: #4a443c;
 }
@@ -145,7 +169,7 @@ body {
 }
 .chooser__cover--ledger > span::before {
   content: "SHIPPED";
-  font: 800 15px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 800 calc(15px * var(--fs, 1))/1 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.12em;
   color: #c0392b;
   padding: 6px 10px;
@@ -155,26 +179,26 @@ body {
 }
 .chooser__cover--chalk > span::before {
   content: "a+b";
-  font: italic 600 24px/1 "Comic Sans MS", "Segoe Print", cursive;
+  font: italic 600 calc(24px * var(--fs, 1))/1 "Comic Sans MS", "Segoe Print", cursive;
   color: rgba(244, 241, 230, 0.9);
   text-shadow: 0 0 2px rgba(244, 241, 230, 0.5);
   transform: rotate(-6deg);
 }
 .chooser__cover--terminal > span::before {
   content: "$ _";
-  font: 700 22px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 700 calc(22px * var(--fs, 1))/1 ui-monospace, SFMono-Regular, Menlo, monospace;
   color: #c8ff00;
 }
 .chooser__option strong {
   display: block;
   margin-top: 14px;
-  font-size: 20px;
+  font-size: calc(20px * var(--fs, 1));
   font-weight: 600;
 }
 .chooser__option small {
   display: block;
   margin-top: 4px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs, 1));
   line-height: 1.4;
   color: #6a6258;
 }
@@ -184,7 +208,7 @@ body {
   border: 0;
   background: none;
   font: inherit;
-  font-size: 16px;
+  font-size: calc(16px * var(--fs, 1));
   color: #4a443c;
   text-decoration: underline;
   text-underline-offset: 4px;
